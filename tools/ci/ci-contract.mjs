@@ -257,12 +257,6 @@ export const STUDIO_ACL_SIXTEEN_COMMANDS = Object.freeze([
   "studio_theme_lab_dispose",
 ]);
 
-export const CANONICAL_TERMINAL_NOVA = Object.freeze({
-  repository: "Knowledge-Forge-AI/theme-forge-terminal-nova",
-  commit: "461d9add96ed6c04b341e31305697a9046eed1a8",
-  tree: "5857f60d230ca97cb586ccdd45dd54635ca1d9b7",
-});
-
 export const NODE_RELEASE_IDENTITY = Object.freeze({
   version: "22.23.2",
   darwinArm64TarballSha256: "61130f394c1630d211dd50aecc4353d379480f36d3ac913cd85dbba1aed585c6",
