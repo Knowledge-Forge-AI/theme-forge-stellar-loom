@@ -105,7 +105,7 @@
     },
     {
       "path": "src/code/canonical.ts",
-      "sha256": "fa1e4aa1ad8b7c0e62c0f682609050989ec2611244bace1cb92f879403ed8eba"
+      "sha256": "e00108802820c57f5c0367905a80dca7227734c32c85c675150802418120ea47"
     },
     {
       "path": "src/code/catalog.ts",
@@ -161,7 +161,7 @@
     },
     {
       "path": "src/design-exchange-catalog/executable.ts",
-      "sha256": "64fa7caf7bb47d7ef4206b565c10b2a735eda1e0f01910540c80223cb09deb4c"
+      "sha256": "e68ea073569a4fbac4991c658413547889cebefc31adf327e2e46e875481e3a5"
     },
     {
       "path": "src/design-exchange-catalog/index.ts",
@@ -169,7 +169,7 @@
     },
     {
       "path": "src/design-exchange-code/canonical.ts",
-      "sha256": "a5eff4e6ef4fbafb21768788b300960769e39f65e1767b57509727c4d1253684"
+      "sha256": "19360aca7659e34fbcf9481d26632a9e47a293c90ea57790d9473d446bffa9c5"
     },
     {
       "path": "src/design-exchange-code/compat.ts",
@@ -209,7 +209,7 @@
     },
     {
       "path": "src/design-exchange-v2/canonical.ts",
-      "sha256": "9cdc2f241465eba6d0012d71863a34c1271c69f652d9add98aeb96e9e26599f9"
+      "sha256": "d45723a1352ed0ad2edf5bbb036c5ffc115d279ce468c727bd238b3ad99b67f6"
     },
     {
       "path": "src/design-exchange-v2/constants.ts",
@@ -341,7 +341,7 @@
     },
     {
       "path": "src/generator/v2-writer.ts",
-      "sha256": "afc6b00095f5f57e158d7d57335b37c083c7a87cae2fb67a1a464803d8f8105c"
+      "sha256": "e8e6917d3e867a9000d811d08e4ba45c8286a24303cb49f05a0ceb47c501b6a7"
     },
     {
       "path": "src/generator/writer.ts",
@@ -385,7 +385,7 @@
     },
     {
       "path": "src/v2/canonical.ts",
-      "sha256": "a9859a17c9f433f9f9dc9ca4e4d7c9467af05a96f0c38ae0eb854e636004ded2"
+      "sha256": "068f2dc4e299086571c88be8a338c6c36159e8205acc2a2b901595a29a2ced09"
     },
     {
       "path": "src/v2/catalog.ts",
@@ -509,6 +509,36 @@
       "src/generator/legal.ts": {
         "previousQualifiedSha256": "1f389ed0d1286e9603890f7fd9ed5f2a4fd91c2981901dfea4ae4cb3b9a9b918",
         "qualifiedSha256": "e71b5c1b0a98089b0d4f5ff31dac7d3280a0e47a3cd3b9b5f5d150852048db5b"
+      }
+    }
+  },
+  "odysseusSourceAmendment": {
+    "phase": "TFOS-LOOM-VENDOR2",
+    "scope": "Shared canonical-form, digest, comparator and member-path primitives moved to the vendored Theme Forge Odysseus library; outputs, digests, error messages, historical catalog pins and earlier amendments preserved",
+    "sources": {
+      "src/code/canonical.ts": {
+        "previousQualifiedSha256": "fa1e4aa1ad8b7c0e62c0f682609050989ec2611244bace1cb92f879403ed8eba",
+        "qualifiedSha256": "e00108802820c57f5c0367905a80dca7227734c32c85c675150802418120ea47"
+      },
+      "src/design-exchange-catalog/executable.ts": {
+        "previousQualifiedSha256": "64fa7caf7bb47d7ef4206b565c10b2a735eda1e0f01910540c80223cb09deb4c",
+        "qualifiedSha256": "e68ea073569a4fbac4991c658413547889cebefc31adf327e2e46e875481e3a5"
+      },
+      "src/design-exchange-code/canonical.ts": {
+        "previousQualifiedSha256": "a5eff4e6ef4fbafb21768788b300960769e39f65e1767b57509727c4d1253684",
+        "qualifiedSha256": "19360aca7659e34fbcf9481d26632a9e47a293c90ea57790d9473d446bffa9c5"
+      },
+      "src/design-exchange-v2/canonical.ts": {
+        "previousQualifiedSha256": "9cdc2f241465eba6d0012d71863a34c1271c69f652d9add98aeb96e9e26599f9",
+        "qualifiedSha256": "d45723a1352ed0ad2edf5bbb036c5ffc115d279ce468c727bd238b3ad99b67f6"
+      },
+      "src/generator/v2-writer.ts": {
+        "previousQualifiedSha256": "afc6b00095f5f57e158d7d57335b37c083c7a87cae2fb67a1a464803d8f8105c",
+        "qualifiedSha256": "e8e6917d3e867a9000d811d08e4ba45c8286a24303cb49f05a0ceb47c501b6a7"
+      },
+      "src/v2/canonical.ts": {
+        "previousQualifiedSha256": "a9859a17c9f433f9f9dc9ca4e4d7c9467af05a96f0c38ae0eb854e636004ded2",
+        "qualifiedSha256": "068f2dc4e299086571c88be8a338c6c36159e8205acc2a2b901595a29a2ced09"
       }
     }
   }

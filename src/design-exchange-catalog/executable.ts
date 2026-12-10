@@ -1,17 +1,15 @@
-import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, lstatSync, existsSync, openSync, fstatSync, closeSync, constants } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { REQUIRED_EXECUTABLE_MEMBERS } from "./executable-members.js";
 import { CATALOG_COMPILER_SEMANTIC, CATALOG_IDENTITY, CATALOG_DIGEST } from "../catalog/index.js";
+import { compareUtf8Bytes, serializeCompact, sha256Hex, sortKeysRebuild } from "../vendor/odysseus/canonical.js";
 
 export const packageRoot = fileURLToPath(new URL("../../", import.meta.url));
-const order = (a: string, b: string) => Buffer.compare(Buffer.from(a), Buffer.from(b));
-export const hash = (value: string | Uint8Array) => createHash("sha256").update(value).digest("hex");
+const order = compareUtf8Bytes;
+export const hash = (value: string | Uint8Array) => sha256Hex(value);
 export function canonical(value: unknown): string {
-  const sort = (v: any): any => Array.isArray(v) ? v.map(sort) : v && typeof v === "object"
-    ? Object.fromEntries(Object.keys(v).sort(order).map(k => [k, sort(v[k])])) : v;
-  return JSON.stringify(sort(value));
+  return serializeCompact(sortKeysRebuild(value, compareUtf8Bytes, "from-entries"));
 }
 function fail(code: string): never { throw new Error(code); }
 export function readMember(root: string, path: string): Buffer {
