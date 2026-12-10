@@ -321,7 +321,7 @@
     },
     {
       "path": "src/generator/legal.ts",
-      "sha256": "e71b5c1b0a98089b0d4f5ff31dac7d3280a0e47a3cd3b9b5f5d150852048db5b"
+      "sha256": "631c3cebf70db68c931edeca84a6eaedb30f2740fd2ace8b55cfb10a98855f32"
     },
     {
       "path": "src/generator/metadata.ts",
@@ -539,6 +539,16 @@
       "src/v2/canonical.ts": {
         "previousQualifiedSha256": "a9859a17c9f433f9f9dc9ca4e4d7c9467af05a96f0c38ae0eb854e636004ded2",
         "qualifiedSha256": "068f2dc4e299086571c88be8a338c6c36159e8205acc2a2b901595a29a2ced09"
+      }
+    }
+  },
+  "legalProfileSourceAmendment": {
+    "phase": "TFSL-0.6.0-LEGAL-PROFILE",
+    "scope": "generator/legal.ts builds its texts from the vendored Theme Forge Odysseus legal templates and names Theme Forge Stellar Loom in COMMERCIAL-LICENSE.md; recorded by the 0.6.0 legal profile (test/fixtures/current-legal-profile-v060); chained after contactSourceAmendment",
+    "sources": {
+      "src/generator/legal.ts": {
+        "previousQualifiedSha256": "e71b5c1b0a98089b0d4f5ff31dac7d3280a0e47a3cd3b9b5f5d150852048db5b",
+        "qualifiedSha256": "631c3cebf70db68c931edeca84a6eaedb30f2740fd2ace8b55cfb10a98855f32"
       }
     }
   }

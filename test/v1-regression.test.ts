@@ -37,6 +37,8 @@ import {
 import {
   CURRENT_CONTACT as TOOL_CURRENT_CONTACT,
   HISTORICAL_CONTACT as TOOL_HISTORICAL_CONTACT,
+  CURRENT_COMMERCIAL_PRODUCT_PHRASE,
+  HISTORICAL_COMMERCIAL_PRODUCT_PHRASE,
   HISTORICAL_LEGAL_ROWS,
   HISTORICAL_PRODUCER_VERSION,
   assertRetainedLegal,
@@ -355,7 +357,7 @@ describe("V1 Baseline Freeze and Regression Tests (TFSB61B-core)", () => {
       JSON.parse(readFileSync(join(TFSL_ROOT, "package.json"), "utf8")) as { version: string }
     ).version;
     const currentLegalManifest = JSON.parse(
-      readFileSync(join(TFSL_ROOT, "test/fixtures/current-legal-profile/manifest.json"), "utf8")
+      readFileSync(join(TFSL_ROOT, "test/fixtures/current-legal-profile-v060/manifest.json"), "utf8")
     ) as { legalRows: LegalProfileRow[] };
 
     function readRetainedLegalBuffers(): Record<
@@ -471,6 +473,8 @@ describe("V1 Baseline Freeze and Regression Tests (TFSB61B-core)", () => {
 
       expect(TOOL_CURRENT_CONTACT).toBe(CURRENT_CONTACT);
       expect(TOOL_HISTORICAL_CONTACT).toBe(HISTORICAL_CONTACT);
+      expect(HISTORICAL_COMMERCIAL_PRODUCT_PHRASE).toBe("Theme Forge Stellar Burst releases are available");
+      expect(CURRENT_COMMERCIAL_PRODUCT_PHRASE).toBe("Theme Forge Stellar Loom releases are available");
       expect(HISTORICAL_PRODUCER_VERSION).toBe("0.1.1");
       expect(HISTORICAL_LEGAL_ROWS).toEqual(HISTORICAL_LEGAL_PROFILE);
 
@@ -599,6 +603,66 @@ describe("V1 Baseline Freeze and Regression Tests (TFSB61B-core)", () => {
           })
         ).toThrow(/missing current maintained contact/);
       }
+    });
+
+    it("swaps the commercial product phrase once, only in COMMERCIAL-LICENSE.md, and rejects anything else", async () => {
+      const actualLegal = await vi.importActual<typeof import("../src/generator/legal.js")>(
+        "../src/generator/legal.js"
+      );
+      const retainedLegal = assertRetainedLegal(
+        manifest,
+        COMPILER_PACKAGE,
+        readRetainedLegalBuffers()
+      );
+      const base = currentShapedPackageMap("stellar-cyan", actualLegal);
+      const project = (files: Map<string, string>) =>
+        projectHistoricalPackageFiles({
+          files,
+          compilerPackage: COMPILER_PACKAGE,
+          currentVersion,
+          historicalVersion: HISTORICAL_PRODUCER_VERSION,
+          retainedLegal,
+        });
+      const commercial = base.get("COMMERCIAL-LICENSE.md")!;
+
+      // Positive control: the current text names Stellar Loom once and projects onto the retained bytes.
+      expect(commercial.split(CURRENT_COMMERCIAL_PRODUCT_PHRASE).length - 1).toBe(1);
+      expect(commercial).not.toContain("Theme Forge Stellar Burst");
+      expect(project(base).get("COMMERCIAL-LICENSE.md")).toBe(retainedLegal["COMMERCIAL-LICENSE.md"]);
+
+      // The historical product name in current output fails closed.
+      const historicalName = withMutatedFile(
+        base,
+        "COMMERCIAL-LICENSE.md",
+        commercial.replace(CURRENT_COMMERCIAL_PRODUCT_PHRASE, HISTORICAL_COMMERCIAL_PRODUCT_PHRASE),
+        { syncRow: true }
+      );
+      expect(() => project(historicalName)).toThrow(/names the historical commercial product/);
+
+      // A second or missing product phrase fails closed.
+      const twice = withMutatedFile(
+        base,
+        "COMMERCIAL-LICENSE.md",
+        commercial + `\n${CURRENT_COMMERCIAL_PRODUCT_PHRASE}\n`,
+        { syncRow: true }
+      );
+      expect(() => project(twice)).toThrow(/2 occurrences of the current commercial product phrase/);
+      const missing = withMutatedFile(
+        base,
+        "COMMERCIAL-LICENSE.md",
+        commercial.replace(CURRENT_COMMERCIAL_PRODUCT_PHRASE, "Theme Forge releases are available"),
+        { syncRow: true }
+      );
+      expect(() => project(missing)).toThrow(/0 occurrences of the current commercial product phrase/);
+
+      // The swap does not apply to NOTICE: a product change there is drift.
+      const noticeRenamed = withMutatedFile(
+        base,
+        "NOTICE",
+        base.get("NOTICE")!.replace("Theme Forge Stellar Loom Notice", "Theme Forge Stellar Burst Notice"),
+        { syncRow: true }
+      );
+      expect(() => project(noticeRenamed)).toThrow(/Non-contact byte drift in 'NOTICE'/);
     });
 
     it("rejects non-contact byte changes in NOTICE, COMMERCIAL-LICENSE.md, or LICENSE", async () => {
