@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Move the v2, code, exchange-v2 and exchange-code canonical forms, the v2
+  package member path check and the executable identity encoding onto the
+  vendored Odysseus library. `protocol/catalog-source-qualification.json`
+  records this as a third amendment, `odysseusSourceAmendment`, chained after
+  the historical pins and the recovery amendment. `generator/legal.ts` is
+  unchanged, because the 0.5.0 legal profile binds its exact bytes.
 - Vendor Theme Forge Odysseus 0.1.0 into `src/vendor/odysseus`, pinned by
   `VENDOR.json`, and use it for contrast math, the v1 compiler, catalog and
   exchange-v1 canonical forms, v1 package member path checks and the syntax

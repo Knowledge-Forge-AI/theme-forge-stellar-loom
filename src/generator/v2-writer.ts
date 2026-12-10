@@ -2,6 +2,7 @@ import { compareUtf8 } from "../design-exchange-v2/canonical.js";
 import { lstat, mkdir, mkdtemp, readdir, realpath, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join, parse, resolve } from "node:path";
 import { FilesystemSafetyError } from "./writer.js";
+import { validateMemberPath } from "../vendor/odysseus/member-path.js";
 
 export type GeneratedFile = string | Uint8Array;
 
@@ -37,9 +38,7 @@ export async function writeV2Files(files: ReadonlyMap<string, GeneratedFile>, ou
   if (options?.overwrite) throw new FilesystemSafetyError("V2 output requires an absent or empty destination; overwrite is unsupported", "OVERWRITE_NOT_SUPPORTED");
   const snapshots = new Map<string, Buffer>();
   for (const [name, content] of files) {
-    if (!/^[a-zA-Z0-9][a-zA-Z0-9._/-]*$/.test(name) || name.split("/").some(p => !p || p === "." || p === "..")) {
-      throw new FilesystemSafetyError("Invalid generated member", "INVALID_MEMBER_PATH");
-    }
+    validateMemberPath(name, { preset: "stellar-loom-v2" });
     snapshots.set(name, Buffer.from(content));
   }
   const target = await inspectV2Path(outDir);

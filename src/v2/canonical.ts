@@ -1,25 +1,13 @@
-import { createHash } from "node:crypto";
+import { compareUtf16, serializePretty, sha256Hex, sortKeysRebuild } from "../vendor/odysseus/canonical.js";
 import { validateThemeV2 } from "./validator.js";
 import type { ThemeSpecificationV2 } from "./types.js";
 
 export function sortKeysDeep(val: unknown): unknown {
-  if (Array.isArray(val)) {
-    return val.map(sortKeysDeep);
-  }
-  if (val !== null && typeof val === "object") {
-    const obj = val as Record<string, unknown>;
-    const sorted: Record<string, unknown> = {};
-    const keys = Object.keys(obj).sort();
-    for (const key of keys) {
-      sorted[key] = sortKeysDeep(obj[key]);
-    }
-    return sorted;
-  }
-  return val;
+  return sortKeysRebuild(val, compareUtf16, "assign");
 }
 
 export function computeSha256(content: string): string {
-  return createHash("sha256").update(content, "utf8").digest("hex");
+  return sha256Hex(content);
 }
 
 export function canonicalizeThemeV2(input: unknown): {
@@ -30,7 +18,7 @@ export function canonicalizeThemeV2(input: unknown): {
   const spec = validateThemeV2(input);
   const canonicalObject = sortKeysDeep(spec) as ThemeSpecificationV2;
 
-  const canonicalJson = JSON.stringify(canonicalObject, null, 2) + "\n";
+  const canonicalJson = serializePretty(canonicalObject);
   const inputDigest = computeSha256(canonicalJson);
 
   return { canonicalObject, canonicalJson, inputDigest };
