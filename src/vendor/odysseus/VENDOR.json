@@ -1,0 +1,25 @@
+{
+  "schema": "tfos.vendor-v1",
+  "package": "@knowledge-forge-ai/theme-forge-odysseus",
+  "version": "0.1.0",
+  "repository": "https://github.com/Knowledge-Forge-AI/theme-forge-odysseus",
+  "commit": "1af96cb01983fc33dec3d1176d22e631e973fac8",
+  "files": {
+    "agpl-text.ts": "b83b9b69fc7ba86039653326aa5a5b473306b1a5b4a0dda694fde059519865d0",
+    "application-colors.ts": "9b1d3437da44574f9c95c07c19a5f7fe2fb149f1f8c39230b3c5e6303d61c36d",
+    "canonical.ts": "134520d2f3dd3225e9b3c2f059397186f106b2ac4b4dc368b72f2595dde6b9f7",
+    "color.ts": "3dcb151131769ea533644e0faba410338c8f89441daadb2fccf814d9391eb77f",
+    "font-stack.ts": "0c2065091358d5a35cfa2f83ff2be725cb5faf62cbb8ddc461c186bceaa2a06f",
+    "index.ts": "adfbaf1e16d0d50f0b0d48e0afad738d586aacc18930474042609ecc9cacbfbb",
+    "input-safety.ts": "cb0ef6b3cbf538a060e5683de9e8bce5fcaa63ad48cef43b6c3d07670e89c4a6",
+    "legal.ts": "1b3de5e64ee0e13975f3f258571828ec11294f8398ead859aa46772e24f29bc7",
+    "member-path.ts": "15fdb956ae37782dc6385a35a75087fcbd41f3854ae2ffd6e54008345d8acd9b",
+    "paired-v2/canonical.ts": "0f8be627d149e83a9817648752d2b60fdfa1b0e4a4904f367dba07b93c218146",
+    "paired-v2/errors.ts": "a0fdc6fc26fa9486aef056f22e0e0e9c173f3e90d80dd8a0a3e7e0ec2d5e2470",
+    "paired-v2/index.ts": "13612b2ec49ac7f028537cfb7644ece97320feca5a1ccdb747ba54b22dc7c4b3",
+    "paired-v2/normalize.ts": "89fdcefe62d62d607cdb3a89436422099d10fa461a9bcd6245f9668b38c26265",
+    "paired-v2/types.ts": "a4390b8a16c940cb528b9480f50d84b852322a25e65338d04aab81f190d9ddac",
+    "paired-v2/validator.ts": "d8a7c3c80ab89cea3a0dcfcd816d48950ea32c3fcbf2a4c71d9573ec86206b52",
+    "syntax-palette.ts": "e2a7e8768276d3cab8e6e0d5759302b49ae9ae5ae0f2d55585c3d833a7434e46"
+  }
+}

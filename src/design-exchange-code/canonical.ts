@@ -17,44 +17,25 @@ import {
   type ThemeCodeCandidatePacket,
   ThemeExchangeCodeValidationError,
 } from "./types.js";
+import { compareUtf8Bytes, serializePretty, sortKeysRebuild } from "../vendor/odysseus/canonical.js";
 
-const encoder = new TextEncoder();
 
 export function compareUtf8(a: string, b: string): number {
-  const bufA = encoder.encode(a);
-  const bufB = encoder.encode(b);
-  const minLen = Math.min(bufA.length, bufB.length);
-  for (let i = 0; i < minLen; i++) {
-    const byteA = bufA[i] ?? 0;
-    const byteB = bufB[i] ?? 0;
-    if (byteA !== byteB) {
-      return byteA - byteB;
-    }
-  }
-  return bufA.length - bufB.length;
+  return compareUtf8Bytes(a, b);
 }
 
 /**
  * Recursively sort all object keys by UTF-8 bytes (codepoints)
  */
 export function sortJson(value: unknown): unknown {
-  if (Array.isArray(value)) {
-    return value.map(sortJson);
-  }
-  if (value !== null && typeof value === "object") {
-    const sortedEntries = Object.entries(value)
-      .sort(([a], [b]) => compareUtf8(a, b))
-      .map(([key, child]) => [key, sortJson(child)]);
-    return Object.fromEntries(sortedEntries);
-  }
-  return value;
+  return sortKeysRebuild(value, compareUtf8Bytes, "from-entries");
 }
 
 /**
  * Return canonical UTF-8-key-sorted, 2-space indented JSON with a final LF
  */
 export function canonicalJson(value: unknown): string {
-  return `${JSON.stringify(sortJson(value), null, 2)}\n`;
+  return serializePretty(sortJson(value));
 }
 
 /**

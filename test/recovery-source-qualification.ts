@@ -11,6 +11,14 @@ const CONTACT_AMENDMENT_SOURCE_KEY = "src/generator/legal.ts";
 const CONTACT_AMENDMENT_RELATIVE_PATH = "generator/legal.ts";
 const CONTACT_PREVIOUS_QUALIFIED_SHA256 = "1f389ed0d1286e9603890f7fd9ed5f2a4fd91c2981901dfea4ae4cb3b9a9b918";
 const CONTACT_QUALIFIED_SHA256 = "e71b5c1b0a98089b0d4f5ff31dac7d3280a0e47a3cd3b9b5f5d150852048db5b";
+const ODYSSEUS_AMENDMENT_KEYS = [
+  "src/code/canonical.ts",
+  "src/design-exchange-catalog/executable.ts",
+  "src/design-exchange-code/canonical.ts",
+  "src/design-exchange-v2/canonical.ts",
+  "src/generator/v2-writer.ts",
+  "src/v2/canonical.ts",
+] as const;
 const HEX64_RE = /^[a-f0-9]{64}$/;
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -66,6 +74,36 @@ export function resolveQualifiedSourceDigest(qualification: unknown, path: strin
   expect(contactRow!.qualifiedSha256).toBe(CONTACT_QUALIFIED_SHA256);
   expect(sources.find((row) => row.path === CONTACT_AMENDMENT_SOURCE_KEY)?.sha256).toBe(CONTACT_QUALIFIED_SHA256);
 
+  // The Odysseus amendment applies after the historical pin or the recovery
+  // amendment for the same file. It never covers the contact-amended legal module.
+  expect(isPlainObject(q.odysseusSourceAmendment)).toBe(true);
+  const odysseusAmendmentObj = q.odysseusSourceAmendment as Record<string, unknown>;
+  expect(isPlainObject(odysseusAmendmentObj.sources)).toBe(true);
+  const odysseusSources = odysseusAmendmentObj.sources as Record<
+    string,
+    { previousQualifiedSha256: string; qualifiedSha256: string }
+  >;
+  expect(Object.keys(odysseusSources).sort()).toEqual([...ODYSSEUS_AMENDMENT_KEYS]);
+  expect(Object.hasOwn(odysseusSources, CONTACT_AMENDMENT_SOURCE_KEY)).toBe(false);
+  for (const [, row] of Object.entries(odysseusSources)) {
+    expect(isPlainObject(row)).toBe(true);
+    expect(Object.keys(row).sort()).toEqual(["previousQualifiedSha256", "qualifiedSha256"]);
+    expect(row.previousQualifiedSha256).toMatch(HEX64_RE);
+    expect(row.qualifiedSha256).toMatch(HEX64_RE);
+    expect(row.qualifiedSha256).not.toBe(row.previousQualifiedSha256);
+  }
+  const finish = (relativePath: string, prior: string): string => {
+    const current = sources.find((row) => row.path === `src/${relativePath}`)?.sha256;
+    const row = odysseusSources[`src/${relativePath}`];
+    if (row) {
+      expect(row.previousQualifiedSha256, relativePath).toBe(prior);
+      expect(current, relativePath).toBe(row.qualifiedSha256);
+      return row.qualifiedSha256;
+    }
+    expect(current, relativePath).toBe(prior);
+    return prior;
+  };
+
   if (path === CONTACT_AMENDMENT_RELATIVE_PATH) {
     expect(contactRow!.previousQualifiedSha256, path).toBe(historical);
     return contactRow!.qualifiedSha256;
@@ -74,14 +112,12 @@ export function resolveQualifiedSourceDigest(qualification: unknown, path: strin
   if (Object.hasOwn(amendments, path)) {
     const amendment = amendments[path]!;
     expect(amendment.historicalSha256, path).toBe(historical);
-    expect(sources.find((row) => row.path === `src/${path}`)?.sha256).toBe(amendment.qualifiedSha256);
-    return amendment.qualifiedSha256;
+    return finish(path, amendment.qualifiedSha256);
   }
 
   const sourceRow = sources.find((row) => row.path === `src/${path}`);
   expect(sourceRow, path).toBeDefined();
-  expect(sourceRow?.sha256, path).toBe(historical);
-  return historical;
+  return finish(path, historical);
 }
 
 export function qualifiedSourceDigest(path: string, historical: string): string {

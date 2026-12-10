@@ -16,6 +16,7 @@ import type {
   SyntaxPaletteModel,
   SyntaxTheme,
 } from "./types.js";
+import { SYNTAX_CATEGORIES, validateSyntaxCategoryPalette } from "../vendor/odysseus/syntax-palette.js";
 
 const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
 
@@ -33,7 +34,7 @@ export const CATEGORY_TEXTMATE_SCOPES: Readonly<Record<keyof SyntaxCategoryColor
   attribute: Object.freeze(["entity.other.attribute-name"]),
 });
 
-export const SYNTAX_CATEGORIES = Object.freeze(Object.keys(CATEGORY_TEXTMATE_SCOPES) as Array<keyof SyntaxCategoryColors>);
+export { SYNTAX_CATEGORIES, validateSyntaxCategoryPalette };
 
 function assertHex(color: unknown, label: string): ColorHex {
   if (typeof color !== "string" || !HEX_COLOR_REGEX.test(color)) {
@@ -42,34 +43,6 @@ function assertHex(color: unknown, label: string): ColorHex {
   return color.toLowerCase();
 }
 
-/**
- * Validates a SyntaxCategoryPalette structure and ensures all required categories exist.
- */
-export function validateSyntaxCategoryPalette(raw: unknown): SyntaxCategoryPalette {
-  if (!raw || typeof raw !== "object") {
-    throw new Error("Syntax category palette must be an object with light and dark properties");
-  }
-  const obj = raw as Record<string, unknown>;
-  if (!obj.light || typeof obj.light !== "object" || !obj.dark || typeof obj.dark !== "object") {
-    throw new Error("Syntax category palette must contain both light and dark category objects");
-  }
-
-  const validateMode = (modeObj: Record<string, unknown>, modeName: "light" | "dark"): SyntaxCategoryColors => {
-    const result: Partial<SyntaxCategoryColors> = {};
-    for (const cat of SYNTAX_CATEGORIES) {
-      if (!(cat in modeObj)) {
-        throw new Error(`Missing required syntax category '${cat}' in ${modeName} palette`);
-      }
-      result[cat] = assertHex(modeObj[cat], `${modeName}.${cat}`);
-    }
-    return result as SyntaxCategoryColors;
-  };
-
-  return {
-    light: validateMode(obj.light as Record<string, unknown>, "light"),
-    dark: validateMode(obj.dark as Record<string, unknown>, "dark"),
-  };
-}
 
 /**
  * Derives TextMate syntax rules from semantic categories for light and dark modes.

@@ -25,7 +25,7 @@
     },
     {
       "path": "src/catalog/canonical.ts",
-      "sha256": "7d486760424985c642566251cb9361f43c164cdbc2322056f28e7050e4e87832"
+      "sha256": "6032c75986ebd74dd86f7b055b1e46f3615052fdced55338cf7ef530c2f7d1e6"
     },
     {
       "path": "src/catalog/catalog.ts",
@@ -105,7 +105,7 @@
     },
     {
       "path": "src/code/canonical.ts",
-      "sha256": "fa1e4aa1ad8b7c0e62c0f682609050989ec2611244bace1cb92f879403ed8eba"
+      "sha256": "e00108802820c57f5c0367905a80dca7227734c32c85c675150802418120ea47"
     },
     {
       "path": "src/code/catalog.ts",
@@ -141,11 +141,11 @@
     },
     {
       "path": "src/compiler/canonical.ts",
-      "sha256": "f2d553900b18d6b25e4f1377d9ef5bfbacb41d5dfea416d52b22a14f140d9e79"
+      "sha256": "466a4e615ff658744f8edd34eb467153c0e2fb75117534d32fe12e6f76c67d11"
     },
     {
       "path": "src/compiler/contrast.ts",
-      "sha256": "56d68e3733379907d3389b1e4772848dd6f4b6765e737ef0c26677f20ae8c146"
+      "sha256": "d8353680a2a2c70c6491278db745493c6fc4fa0a53bfe04b1e9d12fdd84f2598"
     },
     {
       "path": "src/compiler/descriptor.ts",
@@ -157,11 +157,11 @@
     },
     {
       "path": "src/design-exchange-catalog/executable-members.ts",
-      "sha256": "f02e2f73e3b573403dd6b7e7571a77b0ee4a9d40a03ff84933c5adfd699c27f9"
+      "sha256": "afe354f48a859708cfaf261bf4505918c95993b2433245c90db531dfc3f1effd"
     },
     {
       "path": "src/design-exchange-catalog/executable.ts",
-      "sha256": "64fa7caf7bb47d7ef4206b565c10b2a735eda1e0f01910540c80223cb09deb4c"
+      "sha256": "e68ea073569a4fbac4991c658413547889cebefc31adf327e2e46e875481e3a5"
     },
     {
       "path": "src/design-exchange-catalog/index.ts",
@@ -169,7 +169,7 @@
     },
     {
       "path": "src/design-exchange-code/canonical.ts",
-      "sha256": "a5eff4e6ef4fbafb21768788b300960769e39f65e1767b57509727c4d1253684"
+      "sha256": "19360aca7659e34fbcf9481d26632a9e47a293c90ea57790d9473d446bffa9c5"
     },
     {
       "path": "src/design-exchange-code/compat.ts",
@@ -209,7 +209,7 @@
     },
     {
       "path": "src/design-exchange-v2/canonical.ts",
-      "sha256": "9cdc2f241465eba6d0012d71863a34c1271c69f652d9add98aeb96e9e26599f9"
+      "sha256": "d45723a1352ed0ad2edf5bbb036c5ffc115d279ce468c727bd238b3ad99b67f6"
     },
     {
       "path": "src/design-exchange-v2/constants.ts",
@@ -249,7 +249,7 @@
     },
     {
       "path": "src/design-exchange/canonical.ts",
-      "sha256": "3180e476b79f8ca8d95d05fe6086c1a09316d5a3ec5fd081e5cbc05de08a2473"
+      "sha256": "71f4650c1ac5455250f674cf0ce4c3792f29d3eb54df40272ea427677b6468a1"
     },
     {
       "path": "src/design-exchange/constants.ts",
@@ -341,11 +341,11 @@
     },
     {
       "path": "src/generator/v2-writer.ts",
-      "sha256": "afc6b00095f5f57e158d7d57335b37c083c7a87cae2fb67a1a464803d8f8105c"
+      "sha256": "e8e6917d3e867a9000d811d08e4ba45c8286a24303cb49f05a0ceb47c501b6a7"
     },
     {
       "path": "src/generator/writer.ts",
-      "sha256": "520dcebe87581b9d3491019ac1abeee5e8420abbf2f0aa87be1e4b465459e095"
+      "sha256": "de65072a3367476a88ed5bbb76d8a46e95c0df047311f4e21402210985fc357b"
     },
     {
       "path": "src/index-catalog.ts",
@@ -369,7 +369,7 @@
     },
     {
       "path": "src/syntax/palette.ts",
-      "sha256": "30cf5994a212be866501f15c19a7121e192c3a4b20dae2d68b655bb542c0a255"
+      "sha256": "9e4fb4ef5228a46c191a6c92b8f741aebda210b6e542ddb697ce32c78ff70ee2"
     },
     {
       "path": "src/syntax/tabs.ts",
@@ -377,7 +377,7 @@
     },
     {
       "path": "src/syntax/types.ts",
-      "sha256": "6362cf7289efcb262dc0378441acd5aa65d1c0975cffe171f2fa5783563e8386"
+      "sha256": "eec7061d9553010a98b87953168f4af108355312bf9a9c9d1657e3b00ec2aba0"
     },
     {
       "path": "src/types.ts",
@@ -385,7 +385,7 @@
     },
     {
       "path": "src/v2/canonical.ts",
-      "sha256": "a9859a17c9f433f9f9dc9ca4e4d7c9467af05a96f0c38ae0eb854e636004ded2"
+      "sha256": "068f2dc4e299086571c88be8a338c6c36159e8205acc2a2b901595a29a2ced09"
     },
     {
       "path": "src/v2/catalog.ts",
@@ -406,6 +406,70 @@
     {
       "path": "src/v2/validator.ts",
       "sha256": "472c165917a96ef7fa2f6093817f0dd70de3be431724266eeb01fe50e9f6574e"
+    },
+    {
+      "path": "src/vendor/odysseus/agpl-text.ts",
+      "sha256": "b83b9b69fc7ba86039653326aa5a5b473306b1a5b4a0dda694fde059519865d0"
+    },
+    {
+      "path": "src/vendor/odysseus/application-colors.ts",
+      "sha256": "9b1d3437da44574f9c95c07c19a5f7fe2fb149f1f8c39230b3c5e6303d61c36d"
+    },
+    {
+      "path": "src/vendor/odysseus/canonical.ts",
+      "sha256": "134520d2f3dd3225e9b3c2f059397186f106b2ac4b4dc368b72f2595dde6b9f7"
+    },
+    {
+      "path": "src/vendor/odysseus/color.ts",
+      "sha256": "3dcb151131769ea533644e0faba410338c8f89441daadb2fccf814d9391eb77f"
+    },
+    {
+      "path": "src/vendor/odysseus/font-stack.ts",
+      "sha256": "0c2065091358d5a35cfa2f83ff2be725cb5faf62cbb8ddc461c186bceaa2a06f"
+    },
+    {
+      "path": "src/vendor/odysseus/index.ts",
+      "sha256": "adfbaf1e16d0d50f0b0d48e0afad738d586aacc18930474042609ecc9cacbfbb"
+    },
+    {
+      "path": "src/vendor/odysseus/input-safety.ts",
+      "sha256": "cb0ef6b3cbf538a060e5683de9e8bce5fcaa63ad48cef43b6c3d07670e89c4a6"
+    },
+    {
+      "path": "src/vendor/odysseus/legal.ts",
+      "sha256": "1b3de5e64ee0e13975f3f258571828ec11294f8398ead859aa46772e24f29bc7"
+    },
+    {
+      "path": "src/vendor/odysseus/member-path.ts",
+      "sha256": "15fdb956ae37782dc6385a35a75087fcbd41f3854ae2ffd6e54008345d8acd9b"
+    },
+    {
+      "path": "src/vendor/odysseus/paired-v2/canonical.ts",
+      "sha256": "0f8be627d149e83a9817648752d2b60fdfa1b0e4a4904f367dba07b93c218146"
+    },
+    {
+      "path": "src/vendor/odysseus/paired-v2/errors.ts",
+      "sha256": "a0fdc6fc26fa9486aef056f22e0e0e9c173f3e90d80dd8a0a3e7e0ec2d5e2470"
+    },
+    {
+      "path": "src/vendor/odysseus/paired-v2/index.ts",
+      "sha256": "13612b2ec49ac7f028537cfb7644ece97320feca5a1ccdb747ba54b22dc7c4b3"
+    },
+    {
+      "path": "src/vendor/odysseus/paired-v2/normalize.ts",
+      "sha256": "89fdcefe62d62d607cdb3a89436422099d10fa461a9bcd6245f9668b38c26265"
+    },
+    {
+      "path": "src/vendor/odysseus/paired-v2/types.ts",
+      "sha256": "a4390b8a16c940cb528b9480f50d84b852322a25e65338d04aab81f190d9ddac"
+    },
+    {
+      "path": "src/vendor/odysseus/paired-v2/validator.ts",
+      "sha256": "d8a7c3c80ab89cea3a0dcfcd816d48950ea32c3fcbf2a4c71d9573ec86206b52"
+    },
+    {
+      "path": "src/vendor/odysseus/syntax-palette.ts",
+      "sha256": "e2a7e8768276d3cab8e6e0d5759302b49ae9ae5ae0f2d55585c3d833a7434e46"
     },
     {
       "path": "tools/build-catalog-evidence.mjs",
@@ -445,6 +509,36 @@
       "src/generator/legal.ts": {
         "previousQualifiedSha256": "1f389ed0d1286e9603890f7fd9ed5f2a4fd91c2981901dfea4ae4cb3b9a9b918",
         "qualifiedSha256": "e71b5c1b0a98089b0d4f5ff31dac7d3280a0e47a3cd3b9b5f5d150852048db5b"
+      }
+    }
+  },
+  "odysseusSourceAmendment": {
+    "phase": "TFOS-LOOM-VENDOR2",
+    "scope": "Shared canonical-form, digest, comparator and member-path primitives moved to the vendored Theme Forge Odysseus library; outputs, digests, error messages, historical catalog pins and earlier amendments preserved",
+    "sources": {
+      "src/code/canonical.ts": {
+        "previousQualifiedSha256": "fa1e4aa1ad8b7c0e62c0f682609050989ec2611244bace1cb92f879403ed8eba",
+        "qualifiedSha256": "e00108802820c57f5c0367905a80dca7227734c32c85c675150802418120ea47"
+      },
+      "src/design-exchange-catalog/executable.ts": {
+        "previousQualifiedSha256": "64fa7caf7bb47d7ef4206b565c10b2a735eda1e0f01910540c80223cb09deb4c",
+        "qualifiedSha256": "e68ea073569a4fbac4991c658413547889cebefc31adf327e2e46e875481e3a5"
+      },
+      "src/design-exchange-code/canonical.ts": {
+        "previousQualifiedSha256": "a5eff4e6ef4fbafb21768788b300960769e39f65e1767b57509727c4d1253684",
+        "qualifiedSha256": "19360aca7659e34fbcf9481d26632a9e47a293c90ea57790d9473d446bffa9c5"
+      },
+      "src/design-exchange-v2/canonical.ts": {
+        "previousQualifiedSha256": "9cdc2f241465eba6d0012d71863a34c1271c69f652d9add98aeb96e9e26599f9",
+        "qualifiedSha256": "d45723a1352ed0ad2edf5bbb036c5ffc115d279ce468c727bd238b3ad99b67f6"
+      },
+      "src/generator/v2-writer.ts": {
+        "previousQualifiedSha256": "afc6b00095f5f57e158d7d57335b37c083c7a87cae2fb67a1a464803d8f8105c",
+        "qualifiedSha256": "e8e6917d3e867a9000d811d08e4ba45c8286a24303cb49f05a0ceb47c501b6a7"
+      },
+      "src/v2/canonical.ts": {
+        "previousQualifiedSha256": "a9859a17c9f433f9f9dc9ca4e4d7c9467af05a96f0c38ae0eb854e636004ded2",
+        "qualifiedSha256": "068f2dc4e299086571c88be8a338c6c36159e8205acc2a2b901595a29a2ced09"
       }
     }
   }
