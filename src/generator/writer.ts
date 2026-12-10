@@ -1,44 +1,13 @@
 import { lstat, mkdir, readdir, realpath, rename, rm, rmdir, writeFile } from "node:fs/promises";
-import { basename, dirname, isAbsolute, join, normalize, relative, resolve } from "node:path";
+import { basename, dirname, join, normalize, relative, resolve } from "node:path";
 import { randomBytes } from "node:crypto";
 import type { GeneratePackageResult, WritePackageOptions, WritePackageResult } from "./types.js";
+import { FilesystemSafetyError, validateMemberPath as validateOdysseusMemberPath } from "../vendor/odysseus/member-path.js";
 
-export class FilesystemSafetyError extends Error {
-  constructor(message: string, public readonly code: string = "FILESYSTEM_SAFETY_ERROR") {
-    super(message);
-    this.name = "FilesystemSafetyError";
-  }
-}
+export { FilesystemSafetyError };
 
 function validateMemberPath(relPath: string): void {
-  if (typeof relPath !== "string" || relPath.length === 0) {
-    throw new FilesystemSafetyError(
-      "Invalid member path: path cannot be empty",
-      "INVALID_MEMBER_PATH"
-    );
-  }
-  if (isAbsolute(relPath)) {
-    throw new FilesystemSafetyError(
-      `Invalid member path '${relPath}': absolute paths are forbidden`,
-      "INVALID_MEMBER_PATH"
-    );
-  }
-  const normalized = normalize(relPath).replace(/\\/g, "/");
-  if (normalized.startsWith("../") || normalized === ".." || normalized.startsWith("/")) {
-    throw new FilesystemSafetyError(
-      `Invalid member path '${relPath}': path traversal is forbidden`,
-      "INVALID_MEMBER_PATH"
-    );
-  }
-  const segments = relPath.split(/[/\\]/);
-  for (const seg of segments) {
-    if (!seg || seg === "." || seg === "..") {
-      throw new FilesystemSafetyError(
-        `Invalid member path '${relPath}': unnormalized or traversal segment '${seg}'`,
-        "INVALID_MEMBER_PATH"
-      );
-    }
-  }
+  validateOdysseusMemberPath(relPath, { preset: "stellar-loom-v1" });
 }
 
 export async function writeThemePackage(
