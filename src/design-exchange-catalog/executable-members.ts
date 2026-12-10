@@ -100,5 +100,21 @@ export const REQUIRED_EXECUTABLE_MEMBERS = [
   "dist/v2/compiler.js",
   "dist/v2/index.js",
   "dist/v2/types.js",
-  "dist/v2/validator.js"
+  "dist/v2/validator.js",
+  "dist/vendor/odysseus/agpl-text.js",
+  "dist/vendor/odysseus/application-colors.js",
+  "dist/vendor/odysseus/canonical.js",
+  "dist/vendor/odysseus/color.js",
+  "dist/vendor/odysseus/font-stack.js",
+  "dist/vendor/odysseus/index.js",
+  "dist/vendor/odysseus/input-safety.js",
+  "dist/vendor/odysseus/legal.js",
+  "dist/vendor/odysseus/member-path.js",
+  "dist/vendor/odysseus/paired-v2/canonical.js",
+  "dist/vendor/odysseus/paired-v2/errors.js",
+  "dist/vendor/odysseus/paired-v2/index.js",
+  "dist/vendor/odysseus/paired-v2/normalize.js",
+  "dist/vendor/odysseus/paired-v2/types.js",
+  "dist/vendor/odysseus/paired-v2/validator.js",
+  "dist/vendor/odysseus/syntax-palette.js"
 ] as const;

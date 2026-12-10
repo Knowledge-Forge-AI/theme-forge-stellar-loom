@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Vendor Theme Forge Odysseus 0.1.0 into `src/vendor/odysseus`, pinned by
+  `VENDOR.json`, and use it for contrast math, the v1 compiler, catalog and
+  exchange-v1 canonical forms, v1 package member path checks and the syntax
+  palette types and validation. Generated packages, digests and error
+  messages are unchanged.
+- The closed executable inventory grows from 101 to 117 members with the
+  vendored modules, and `protocol/catalog-source-qualification.json` lists
+  the new and changed sources. Historical catalog pins and the recorded
+  amendments are unchanged, so files they freeze still hold their own copies
+  of this code. The producer package digest in exchange packets changes,
+  because it covers every built file.
+
 ## 0.5.0
 
 - Assign version 0.5.0 for the coordinated Theme Forge release.

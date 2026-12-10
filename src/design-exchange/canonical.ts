@@ -14,28 +14,20 @@ import {
   type ThemeVisualRecord,
   ThemeExchangeValidationError,
 } from "./types.js";
+import { compareUtf16, serializePretty, sortKeysRebuild } from "../vendor/odysseus/canonical.js";
 
 /**
  * Recursively sort all object keys by UTF-8 bytes (codepoints)
  */
 export function sortJson(value: unknown): unknown {
-  if (Array.isArray(value)) {
-    return value.map(sortJson);
-  }
-  if (value !== null && typeof value === "object") {
-    const sortedEntries = Object.entries(value)
-      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-      .map(([key, child]) => [key, sortJson(child)]);
-    return Object.fromEntries(sortedEntries);
-  }
-  return value;
+  return sortKeysRebuild(value, compareUtf16, "from-entries");
 }
 
 /**
  * Return canonical UTF-8-key-sorted, 2-space indented JSON with a final LF
  */
 export function canonicalJson(value: unknown): string {
-  return `${JSON.stringify(sortJson(value), null, 2)}\n`;
+  return serializePretty(sortJson(value));
 }
 
 /**
