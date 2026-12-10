@@ -13,6 +13,11 @@ const HEX64_RE = /^[a-f0-9]{64}$/;
 export const HISTORICAL_PRODUCER_VERSION = "0.1.1";
 export const HISTORICAL_CONTACT = "lair001@gmail.com";
 export const CURRENT_CONTACT = "sam.lair@knowledge-forge.ai";
+// The retained v1 COMMERCIAL-LICENSE.md and the 0.5.0 profile named "Theme Forge
+// Stellar Burst"; from 0.6.0 the generated text names Stellar Loom. The
+// projection swaps this one phrase back before the contact substitution.
+export const HISTORICAL_COMMERCIAL_PRODUCT_PHRASE = "Theme Forge Stellar Burst releases are available";
+export const CURRENT_COMMERCIAL_PRODUCT_PHRASE = "Theme Forge Stellar Loom releases are available";
 
 export const LEGAL_PATHS = Object.freeze(
   /** @type {const} */ (["COMMERCIAL-LICENSE.md", "LICENSE", "NOTICE"])
@@ -329,7 +334,19 @@ export function projectHistoricalPackageFiles({
 
   const contactPaths = /** @type {const} */ (["NOTICE", "COMMERCIAL-LICENSE.md"]);
   for (const contactPath of contactPaths) {
-    const currentText = /** @type {string} */ (files.get(contactPath));
+    let currentText = /** @type {string} */ (files.get(contactPath));
+    if (contactPath === "COMMERCIAL-LICENSE.md") {
+      if (currentText.includes("Theme Forge Stellar Burst")) {
+        throw new Error("Current legal file 'COMMERCIAL-LICENSE.md' names the historical commercial product");
+      }
+      const productOccurrences = currentText.split(CURRENT_COMMERCIAL_PRODUCT_PHRASE).length - 1;
+      if (productOccurrences !== 1) {
+        throw new Error(
+          `Current legal file 'COMMERCIAL-LICENSE.md' contains ${productOccurrences} occurrences of the current commercial product phrase; expected 1`
+        );
+      }
+      currentText = currentText.split(CURRENT_COMMERCIAL_PRODUCT_PHRASE).join(HISTORICAL_COMMERCIAL_PRODUCT_PHRASE);
+    }
     if (currentText.includes(HISTORICAL_CONTACT)) {
       throw new Error(`Current legal file '${contactPath}' contains mixed/historical contact`);
     }
