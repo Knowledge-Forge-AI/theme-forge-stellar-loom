@@ -157,7 +157,7 @@
     },
     {
       "path": "src/design-exchange-catalog/executable-members.ts",
-      "sha256": "afe354f48a859708cfaf261bf4505918c95993b2433245c90db531dfc3f1effd"
+      "sha256": "9524c8823243831670bf02b925b4e8870d04fed62acaa461d4867edebc723983"
     },
     {
       "path": "src/design-exchange-catalog/executable.ts",
@@ -420,8 +420,20 @@
       "sha256": "134520d2f3dd3225e9b3c2f059397186f106b2ac4b4dc368b72f2595dde6b9f7"
     },
     {
+      "path": "src/vendor/odysseus/color-mix.ts",
+      "sha256": "92d52ec1c57029683c5504d60e369f4edbacca0efb61864b3821df8d309dada8"
+    },
+    {
       "path": "src/vendor/odysseus/color.ts",
       "sha256": "3dcb151131769ea533644e0faba410338c8f89441daadb2fccf814d9391eb77f"
+    },
+    {
+      "path": "src/vendor/odysseus/css-custom-properties.ts",
+      "sha256": "dba41f43aa7529cf972c568d815d884b0e7b0aad2ca1d9a3d858f693ec007514"
+    },
+    {
+      "path": "src/vendor/odysseus/editor-theme.ts",
+      "sha256": "d13efcea880bc79d23bc0fa8d1cef074029f0be0de937c687ba175ae8c670c53"
     },
     {
       "path": "src/vendor/odysseus/font-stack.ts",
@@ -429,7 +441,7 @@
     },
     {
       "path": "src/vendor/odysseus/index.ts",
-      "sha256": "adfbaf1e16d0d50f0b0d48e0afad738d586aacc18930474042609ecc9cacbfbb"
+      "sha256": "cb794499fe33a106e522910d295846ff159a090c4e9112ca2db2a695e21f235f"
     },
     {
       "path": "src/vendor/odysseus/input-safety.ts",
@@ -438,6 +450,10 @@
     {
       "path": "src/vendor/odysseus/legal.ts",
       "sha256": "1b3de5e64ee0e13975f3f258571828ec11294f8398ead859aa46772e24f29bc7"
+    },
+    {
+      "path": "src/vendor/odysseus/math-theme.ts",
+      "sha256": "b963f804f8177c257d6705b34d0fabc6289cbe18bd86930eb4ee5565b2ef86a8"
     },
     {
       "path": "src/vendor/odysseus/member-path.ts",
