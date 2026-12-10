@@ -8,7 +8,7 @@
 , nodejs_22
 , makeWrapper
 , source
-, npmDepsHash ? "sha256-spYJ6KrT/CI4OVy2FPxUu8g367TTLkAH2FKUOX9VSQ4="
+, npmDepsHash ? "sha256-fDCs0GE5wVqbRu0Xqfu2QVEl7mgVtV6wg7EDIJlHPG8="
 }:
 
 let

@@ -1,0 +1,50 @@
+{
+  "schema": "loom.current-legal-profile-producer-receipt.v3",
+  "producerInvoked": "generateThemePackageV2",
+  "source": {
+    "commit": "0cf6abae6463d6d5413c8caadba0128605e24ee2",
+    "tree": "106a3ba6ffdb7eaef562cfd1ada3aa2584ab0cf7",
+    "packageVersion": "0.6.0",
+    "packageMetadataSha256": "fcfce7733997719e27f75df4cacc98e90d2383cdddd2a47753a9ab3a86cd1f65",
+    "legalSourceSha256": "631c3cebf70db68c931edeca84a6eaedb30f2740fd2ace8b55cfb10a98855f32"
+  },
+  "node": "v22.22.2",
+  "input": {
+    "example": "packages/stellar-loom/examples/loom-black-core.theme.json",
+    "exampleSha256": "57606976c4683da74d8d000c87c891fe6b4e6afd72b8b686ea8ed2adfdc78eff",
+    "metadata": {
+      "name": "loom-core-test",
+      "version": "0.1.0"
+    }
+  },
+  "inputIdentity": "9e0e60a0e090762e44237c67274e5712587dff8871bc1c90ca017b3f911bd434",
+  "producerVersion": "0.6.0",
+  "legalRows": [
+    {
+      "path": "COMMERCIAL-LICENSE.md",
+      "bytes": 941,
+      "sha256": "0cbd6165833d2a6f63460bfae6283aa18a98a0b8207f8589239e6a2715cb4e12"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 34460,
+      "sha256": "62eef07fc3ad238dd889ff98cf9ed87b3ef0f421579b6945f87ec37c608afb62"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 608,
+      "sha256": "a7cef97febccf21c5db0854d09806c2b42ed526190d0ef3fd39d877de53a1a0a"
+    }
+  ],
+  "inventoryDigest": "263792bacddae086c2a8d7f484e44c672eac7109ad7f6a4cab9ba03f47f2445f",
+  "provenanceSha256": "54bb5888365eea63a6dbe872989fec37d271123bb94321b9d86cf99d425808da",
+  "repeatedOutputEqual": true,
+  "counterfactual": {
+    "substitutions": [
+      "NOTICE",
+      "COMMERCIAL-LICENSE.md"
+    ],
+    "inventoryDigest": "47d27406c2793b034a1c0112255c1f1ff50670936b30ffdbfa024a448abc6852",
+    "provenanceSha256": "72850695840d3fe1ad3db038f9018d3f0cbad191678f74b0a5f00e1b91775a62"
+  }
+}

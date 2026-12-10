@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 
 const TFSL_DIR = resolve(import.meta.dirname, "..");
 const EXAMPLE_CYAN = join(TFSL_DIR, "examples/stellar-cyan.theme.json");
-const EXPECTED_RELEASE_VERSION = "0.5.0";
+const EXPECTED_RELEASE_VERSION = "0.6.0";
 
 function sha256(content) {
   return createHash("sha256").update(content, "utf8").digest("hex");
