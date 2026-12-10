@@ -1,0 +1,102 @@
+{
+  "schema": "loom.current-legal-profile.v3",
+  "source": {
+    "commit": "0cf6abae6463d6d5413c8caadba0128605e24ee2",
+    "tree": "106a3ba6ffdb7eaef562cfd1ada3aa2584ab0cf7",
+    "packageVersion": "0.6.0",
+    "packageMetadataPath": "package.json",
+    "packageMetadataSha256": "fcfce7733997719e27f75df4cacc98e90d2383cdddd2a47753a9ab3a86cd1f65",
+    "legalSourcePath": "src/generator/legal.ts",
+    "legalSourceSha256": "631c3cebf70db68c931edeca84a6eaedb30f2740fd2ace8b55cfb10a98855f32",
+    "contact": "sam.lair@knowledge-forge.ai",
+    "previousContact": "lair001@gmail.com",
+    "commercialProduct": "Theme Forge Stellar Loom",
+    "previousCommercialProduct": "Theme Forge Stellar Burst"
+  },
+  "receipt": {
+    "directory": "receipt",
+    "resultSha256": "aac3a29bf4b4d1b5dd6c93b8a8db5f4f999d3c56037b5994e4549452bb5638b1",
+    "outerResultSha256": "6e70b3aa1caa3ea6058efcee7fff548dc21e7a8c15eec741ecb8e8d1011a9069",
+    "producerStdoutSha256": "aac3a29bf4b4d1b5dd6c93b8a8db5f4f999d3c56037b5994e4549452bb5638b1",
+    "producerScriptSha256": "c4d2999474da12afe6bc688b2f958dbe51eca1d816f290ae4568f71804187892",
+    "producerSchema": "loom.current-legal-profile-producer-receipt.v3",
+    "producerInvoked": "generateThemePackageV2",
+    "parentAcceptanceSha256": "8f09c48e25d844801a54e665ca78ad1aa5fefc3822adf7420ed023f7dabd3bad",
+    "independentReviewSha256": "ad1d43e1237bd8081c6bb4681b916d7e62135268ac1ac7400ddee28cec5e8e99",
+    "parentReviewedCurrentReceipt": true,
+    "sourceAndFixtureWrites": false,
+    "repeatedOutputEqual": true,
+    "fullQualification": false,
+    "publication": false
+  },
+  "legalRows": [
+    {
+      "path": "COMMERCIAL-LICENSE.md",
+      "bytes": 941,
+      "sha256": "0cbd6165833d2a6f63460bfae6283aa18a98a0b8207f8589239e6a2715cb4e12"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 34460,
+      "sha256": "62eef07fc3ad238dd889ff98cf9ed87b3ef0f421579b6945f87ec37c608afb62"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 608,
+      "sha256": "a7cef97febccf21c5db0854d09806c2b42ed526190d0ef3fd39d877de53a1a0a"
+    }
+  ],
+  "v2Package": {
+    "input": {
+      "example": "packages/stellar-loom/examples/loom-black-core.theme.json",
+      "exampleSha256": "57606976c4683da74d8d000c87c891fe6b4e6afd72b8b686ea8ed2adfdc78eff",
+      "metadata": {
+        "name": "loom-core-test",
+        "version": "0.1.0"
+      }
+    },
+    "inputIdentity": "9e0e60a0e090762e44237c67274e5712587dff8871bc1c90ca017b3f911bd434",
+    "inventoryDigest": "263792bacddae086c2a8d7f484e44c672eac7109ad7f6a4cab9ba03f47f2445f",
+    "provenanceSha256": "54bb5888365eea63a6dbe872989fec37d271123bb94321b9d86cf99d425808da"
+  },
+  "counterfactualReceipt": {
+    "producerVersion": "0.6.0",
+    "inputIdentity": "9e0e60a0e090762e44237c67274e5712587dff8871bc1c90ca017b3f911bd434",
+    "inventoryDigest": "47d27406c2793b034a1c0112255c1f1ff50670936b30ffdbfa024a448abc6852",
+    "provenanceSha256": "72850695840d3fe1ad3db038f9018d3f0cbad191678f74b0a5f00e1b91775a62",
+    "substitutions": [
+      "NOTICE",
+      "COMMERCIAL-LICENSE.md"
+    ],
+    "legalRows": [
+      {
+        "path": "COMMERCIAL-LICENSE.md",
+        "bytes": 932,
+        "sha256": "a81bcda7ec57a5c09f1cc6d05de420db7a0053b9496f1762065e083a60e5ede2"
+      },
+      {
+        "path": "LICENSE",
+        "bytes": 34460,
+        "sha256": "62eef07fc3ad238dd889ff98cf9ed87b3ef0f421579b6945f87ec37c608afb62"
+      },
+      {
+        "path": "NOTICE",
+        "bytes": 598,
+        "sha256": "e711709e69f5f8fc65c55ff3b3e47c390ed8f60890eb38cf999d95c2494b5d17"
+      }
+    ]
+  },
+  "historicalReference": {
+    "manifestPath": "test/fixtures/current-legal-profile-v050/manifest.json",
+    "manifestSha256": "411ce1d6e09f5b7a6c89e21796e3245e7c183eae7302a65984f40d27f2a5b5cf",
+    "receiptSha256": "6e99b2a36dc1a07bf72a34f09b56ebb158574f7aee88633f8146de2d53a910c1",
+    "inventoryDigest": "66adb4696e80bd8112ff8ca31bbb7208705384d488d1a8949febc1ad084029bc",
+    "provenanceSha256": "818962d83527bc6d9b24abd620dcda1acebc82f39c9dec37b1a1119dafcf233f",
+    "counterfactualInventoryDigest": "f1488f2f37ef18bba12c35c7d763082d868ac1ea9bd45cceb420312ecf9dce1a",
+    "counterfactualProvenanceSha256": "1186a933c2a6c2236c711a2cfcb82545e8d2977f223f9018b8775df2c0eb475f",
+    "changedLegalPaths": [
+      "COMMERCIAL-LICENSE.md"
+    ]
+  },
+  "scope": "Current Loom 0.6.0 test expectation/profile fixture only; no release, native, or publication qualification. The input record keeps the monorepo example path so inputIdentity continues from earlier profiles."
+}

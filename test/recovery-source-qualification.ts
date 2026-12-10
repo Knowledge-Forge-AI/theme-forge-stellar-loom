@@ -11,6 +11,8 @@ const CONTACT_AMENDMENT_SOURCE_KEY = "src/generator/legal.ts";
 const CONTACT_AMENDMENT_RELATIVE_PATH = "generator/legal.ts";
 const CONTACT_PREVIOUS_QUALIFIED_SHA256 = "1f389ed0d1286e9603890f7fd9ed5f2a4fd91c2981901dfea4ae4cb3b9a9b918";
 const CONTACT_QUALIFIED_SHA256 = "e71b5c1b0a98089b0d4f5ff31dac7d3280a0e47a3cd3b9b5f5d150852048db5b";
+const LEGAL_PROFILE_PREVIOUS_QUALIFIED_SHA256 = CONTACT_QUALIFIED_SHA256;
+const LEGAL_PROFILE_QUALIFIED_SHA256 = "631c3cebf70db68c931edeca84a6eaedb30f2740fd2ace8b55cfb10a98855f32";
 const ODYSSEUS_AMENDMENT_KEYS = [
   "src/code/canonical.ts",
   "src/design-exchange-catalog/executable.ts",
@@ -72,7 +74,23 @@ export function resolveQualifiedSourceDigest(qualification: unknown, path: strin
   expect(Object.keys(contactRow!).sort()).toEqual(["previousQualifiedSha256", "qualifiedSha256"]);
   expect(contactRow!.previousQualifiedSha256).toBe(CONTACT_PREVIOUS_QUALIFIED_SHA256);
   expect(contactRow!.qualifiedSha256).toBe(CONTACT_QUALIFIED_SHA256);
-  expect(sources.find((row) => row.path === CONTACT_AMENDMENT_SOURCE_KEY)?.sha256).toBe(CONTACT_QUALIFIED_SHA256);
+
+  // The 0.6.0 legal-profile amendment applies to the legal module after the
+  // contact amendment, and to nothing else.
+  expect(isPlainObject(q.legalProfileSourceAmendment)).toBe(true);
+  const legalProfileObj = q.legalProfileSourceAmendment as Record<string, unknown>;
+  expect(isPlainObject(legalProfileObj.sources)).toBe(true);
+  const legalProfileSources = legalProfileObj.sources as Record<
+    string,
+    { previousQualifiedSha256: string; qualifiedSha256: string }
+  >;
+  expect(Object.keys(legalProfileSources)).toEqual([CONTACT_AMENDMENT_SOURCE_KEY]);
+  const legalProfileRow = legalProfileSources[CONTACT_AMENDMENT_SOURCE_KEY];
+  expect(isPlainObject(legalProfileRow)).toBe(true);
+  expect(Object.keys(legalProfileRow!).sort()).toEqual(["previousQualifiedSha256", "qualifiedSha256"]);
+  expect(legalProfileRow!.previousQualifiedSha256).toBe(LEGAL_PROFILE_PREVIOUS_QUALIFIED_SHA256);
+  expect(legalProfileRow!.qualifiedSha256).toBe(LEGAL_PROFILE_QUALIFIED_SHA256);
+  expect(sources.find((row) => row.path === CONTACT_AMENDMENT_SOURCE_KEY)?.sha256).toBe(LEGAL_PROFILE_QUALIFIED_SHA256);
 
   // The Odysseus amendment applies after the historical pin or the recovery
   // amendment for the same file. It never covers the contact-amended legal module.
@@ -85,6 +103,13 @@ export function resolveQualifiedSourceDigest(qualification: unknown, path: strin
   >;
   expect(Object.keys(odysseusSources).sort()).toEqual([...ODYSSEUS_AMENDMENT_KEYS]);
   expect(Object.hasOwn(odysseusSources, CONTACT_AMENDMENT_SOURCE_KEY)).toBe(false);
+  for (const key of Object.keys(odysseusSources)) {
+    expect(Object.hasOwn(legalProfileSources, key)).toBe(false);
+  }
+  for (const key of Object.keys(legalProfileSources)) {
+    const stripped = key.startsWith("src/") ? key.slice(4) : key;
+    expect(Object.hasOwn(amendments, key) || Object.hasOwn(amendments, stripped)).toBe(false);
+  }
   for (const [, row] of Object.entries(odysseusSources)) {
     expect(isPlainObject(row)).toBe(true);
     expect(Object.keys(row).sort()).toEqual(["previousQualifiedSha256", "qualifiedSha256"]);
@@ -106,7 +131,8 @@ export function resolveQualifiedSourceDigest(qualification: unknown, path: strin
 
   if (path === CONTACT_AMENDMENT_RELATIVE_PATH) {
     expect(contactRow!.previousQualifiedSha256, path).toBe(historical);
-    return contactRow!.qualifiedSha256;
+    expect(legalProfileRow!.previousQualifiedSha256, path).toBe(contactRow!.qualifiedSha256);
+    return legalProfileRow!.qualifiedSha256;
   }
 
   if (Object.hasOwn(amendments, path)) {

@@ -1,0 +1,14 @@
+{
+  "schema": "loom.legal-profile-producer-run.v1",
+  "sourceCommit": "0cf6abae6463d6d5413c8caadba0128605e24ee2",
+  "checkout": "fresh git clone of the source commit, tracked files unchanged",
+  "install": "npm ci --ignore-scripts",
+  "build": "npm run build",
+  "command": "node producer.mjs <checkout> <out dir>",
+  "node": "v22.22.2",
+  "exitCode": 0,
+  "producerScriptSha256": "c4d2999474da12afe6bc688b2f958dbe51eca1d816f290ae4568f71804187892",
+  "resultSha256": "aac3a29bf4b4d1b5dd6c93b8a8db5f4f999d3c56037b5994e4549452bb5638b1",
+  "stdoutSha256": "aac3a29bf4b4d1b5dd6c93b8a8db5f4f999d3c56037b5994e4549452bb5638b1",
+  "sourceAndFixtureWrites": false
+}

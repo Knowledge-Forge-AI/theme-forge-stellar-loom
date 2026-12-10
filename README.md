@@ -9,7 +9,7 @@ See [GitHub releases](https://github.com/Knowledge-Forge-AI/theme-forge-stellar-
 npm install @knowledge-forge-ai/theme-forge-stellar-loom
 ```
 
-The 0.5.0 source retains reading layout presets (`--reading-layout`), distribution-safe TypeScript emission (`--language typescript`), Expressive Code syntax styling derivation, and book-chrome navigation.
+The 0.6.0 source retains reading layout presets (`--reading-layout`), distribution-safe TypeScript emission (`--language typescript`), Expressive Code syntax styling derivation, and book-chrome navigation.
 
 ### Theme v2 and catalog
 
@@ -85,7 +85,7 @@ Generated plugin compatibility is demonstrated with Astro 7.3.1 and Starlight
 
 Theme Forge Stellar Loom compiles typed, versioned theme specifications into canonical, deterministic CSS custom properties and theme descriptors for Starlight documentation sites.
 
-This source describes version 0.5.0.
+This source describes version 0.6.0.
 
 ## Overview
 
