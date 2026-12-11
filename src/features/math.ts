@@ -24,6 +24,19 @@ export const MATH_CSS_FILES = ["math/temml-local.css", "math/theme.css"] as cons
 
 export const STARLIGHT_MODE_SELECTORS = { light: ":root[data-theme='light']", dark: ":root" } as const;
 
+/**
+ * Starlight's Markdown flow spacing gives every element that follows a sibling
+ * element a top margin (`.sl-markdown-content :not(...) + :not(...)`). Inside
+ * MathML that pushes superscripts, fraction parts and later inline formulas
+ * apart, so the math feature takes it back off. Display math keeps its own
+ * block margin from the math theme.
+ */
+export const STARLIGHT_MATH_FLOW_RESET = `.sl-markdown-content math:not(.tml-display),
+.sl-markdown-content math * {
+  margin-top: 0;
+}
+`;
+
 /** Wraps generated CSS in the theme's override layer, so unlayered site CSS still wins. */
 export function inOverridesLayer(css: string): string {
   return `@layer tfsl.overrides {\n${css}}\n`;
@@ -118,7 +131,7 @@ export function mathFeatureFiles(roles: ResolvedRoles, packageName: string): Map
     ["math/integration.d.ts", MATH_INTEGRATION_TYPES],
     ["math/integration.js", mathIntegrationSource(packageName)],
     ["math/temml-local.css", TEMML_LOCAL_CSS],
-    ["math/theme.css", inOverridesLayer(mathThemeCss(tokens, STARLIGHT_MODE_SELECTORS))],
+    ["math/theme.css", inOverridesLayer(mathThemeCss(tokens, STARLIGHT_MODE_SELECTORS) + STARLIGHT_MATH_FLOW_RESET)],
   ]);
 }
 

@@ -30,6 +30,16 @@ import { categoryColorsFromRules } from "./scopes.js";
 
 export const EDITOR_CSS_FILES = ["editor/theme.css"] as const;
 
+/**
+ * Starlight's Markdown flow spacing would give each CodeMirror line and gutter
+ * number a top margin when an editor sits in page content; the editor's own
+ * box keeps its spacing from the content before it.
+ */
+export const STARLIGHT_EDITOR_FLOW_RESET = `.sl-markdown-content .cm-editor * {
+  margin-top: 0;
+}
+`;
+
 function modeInput(roles: ResolvedRoles["light"], mode: ThemeSpecificationCode["codePresentation"]["syntaxTheme"]["light"]): EditorModeInput {
   return {
     background: roles.code,
@@ -97,6 +107,6 @@ export function editorFeatureFiles(spec: ThemeSpecificationCode, roles: Resolved
   return new Map([
     ["editor/index.d.ts", EDITOR_MODULE_TYPES],
     ["editor/index.js", editorModuleSource()],
-    ["editor/theme.css", inOverridesLayer(editorThemeCss(tokens, STARLIGHT_MODE_SELECTORS))],
+    ["editor/theme.css", inOverridesLayer(editorThemeCss(tokens, STARLIGHT_MODE_SELECTORS) + STARLIGHT_EDITOR_FLOW_RESET)],
   ]);
 }

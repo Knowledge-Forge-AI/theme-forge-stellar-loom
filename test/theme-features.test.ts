@@ -121,6 +121,9 @@ describe("theme features: code track", () => {
       expect(css).toContain(":root {");
     }
     expect(text(both.files, "math/theme.css")).toContain("--tfos-math-display-margin-block: var(--sl-content-gap-y);");
+    // Starlight's flow spacing must not reach inside MathML or CodeMirror.
+    expect(text(both.files, "math/theme.css")).toContain(".sl-markdown-content math:not(.tml-display),\n.sl-markdown-content math * {\n  margin-top: 0;\n}\n}\n");
+    expect(text(both.files, "editor/theme.css")).toContain(".sl-markdown-content .cm-editor * {\n  margin-top: 0;\n}\n}\n");
   });
 
   it("fails generation when the editor would be unreadable", () => {

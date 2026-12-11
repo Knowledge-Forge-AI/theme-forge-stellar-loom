@@ -301,7 +301,7 @@
     },
     {
       "path": "src/features/editor.ts",
-      "sha256": "a5b849dff00b4e891d3815f1e962362d76e29d62d135b068122ec1df5765f835"
+      "sha256": "ce178503be79c43d6e89b4517589ac3d60550ccf705c2c163351529eced0e334"
     },
     {
       "path": "src/features/index.ts",
@@ -309,7 +309,7 @@
     },
     {
       "path": "src/features/math.ts",
-      "sha256": "0744991a5cac70b24aa2b4b8beb57ff2436bac73d61cbd46b2a92361946ff750"
+      "sha256": "0503781eb19574604e7504d6a289e43977eeb1d6fbed40f991b79a8d83f25661"
     },
     {
       "path": "src/features/scopes.ts",
