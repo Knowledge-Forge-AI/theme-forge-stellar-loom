@@ -118,6 +118,8 @@ export function assertNoPathsInPacket(value: unknown, path = ""): void {
       value.startsWith("styles/") ||
       value.startsWith("fonts/") ||
       value.startsWith("components/") ||
+      value.startsWith("math/") ||
+      value.startsWith("editor/") ||
       ["index.js", "index.d.ts", "package.json", "provenance.json", "theme.json", "theme.descriptor.json", "README.md", "LICENSE", "NOTICE", "COMMERCIAL-LICENSE.md"].includes(value)
     );
 

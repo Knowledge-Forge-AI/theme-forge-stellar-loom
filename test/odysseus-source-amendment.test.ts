@@ -33,7 +33,10 @@ describe("Odysseus source amendment", () => {
     );
     for (const [path, pin] of Object.entries(CHAINS)) {
       const row = protocolQualification.odysseusSourceAmendment.sources[`src/${path}`];
-      expect(row.qualifiedSha256, path).toBe(current(path));
+      // A later amendment (featuresSourceAmendment) may continue the chain.
+      const later = protocolQualification.featuresSourceAmendment.sources[`src/${path}`];
+      expect(later?.previousQualifiedSha256 ?? row.qualifiedSha256, path).toBe(row.qualifiedSha256);
+      expect(later?.qualifiedSha256 ?? row.qualifiedSha256, path).toBe(current(path));
       expect(qualifiedSourceDigest(path, pin), path).toBe(current(path));
     }
     const recovery = protocolQualification.recoverySourceAmendment.sources["design-exchange-catalog/executable.ts"];

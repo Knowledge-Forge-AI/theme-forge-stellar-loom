@@ -46,9 +46,11 @@ export function compileThemeCode(
 
   const { canonicalObject, inputDigest } = canonicalizeThemeCode(input);
 
-  // Compose unchanged core compile using sentinel "consumer-default"
+  // Compose unchanged core compile using sentinel "consumer-default"; the core
+  // schema has no features field
+  const { features: _features, ...coreFields } = canonicalObject;
   const coreSpec: ThemeSpecificationV2 = {
-    ...canonicalObject,
+    ...coreFields,
     codePresentation: "consumer-default",
   };
 

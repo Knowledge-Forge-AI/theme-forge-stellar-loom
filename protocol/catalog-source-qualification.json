@@ -37,7 +37,7 @@
     },
     {
       "path": "src/catalog/generator.ts",
-      "sha256": "bdc32eb18bcdd548aa952da437d0f87d078f0f823f4348921cdca8e70c4afffa"
+      "sha256": "10bd338e3485cf34b53fdd409dd8b5ebd8ef9616d021d00e76043d022fc869ad"
     },
     {
       "path": "src/catalog/index.ts",
@@ -113,7 +113,7 @@
     },
     {
       "path": "src/code/compiler.ts",
-      "sha256": "c469a9f37493195be9211be159c66d7776be90e80c3aca0505679541f482f82f"
+      "sha256": "04471e9ce44563ce133213c1c4c3020abcb8e954101b24cbf649e37f1e14839c"
     },
     {
       "path": "src/code/config.ts",
@@ -133,11 +133,11 @@
     },
     {
       "path": "src/code/types.ts",
-      "sha256": "8ae2c6863f7330f35095d87e6d18994952cf7e033bc7d80b9aa99b61617bbb96"
+      "sha256": "68e49a7bb2306c59327dc039565b7cc08cbc7fd2003b4561153fa5f3123d7911"
     },
     {
       "path": "src/code/validator.ts",
-      "sha256": "f6b53ea3b13bfccf8a172828c9af46105bbc5bd64e64af840d09767b6923c82c"
+      "sha256": "6a8a1d013f29f0267947fb8163aab778ed8c43c0e84e906d87d02efeb1b71c42"
     },
     {
       "path": "src/compiler/canonical.ts",
@@ -157,7 +157,7 @@
     },
     {
       "path": "src/design-exchange-catalog/executable-members.ts",
-      "sha256": "9524c8823243831670bf02b925b4e8870d04fed62acaa461d4867edebc723983"
+      "sha256": "626f3c175a7c12045f4a50b15b67576c4f0496027e5345bee827b1fa66236c98"
     },
     {
       "path": "src/design-exchange-catalog/executable.ts",
@@ -169,7 +169,7 @@
     },
     {
       "path": "src/design-exchange-code/canonical.ts",
-      "sha256": "19360aca7659e34fbcf9481d26632a9e47a293c90ea57790d9473d446bffa9c5"
+      "sha256": "1e1818f0cc274ab34d69d697b78e69b3c71aefe0d7b7c9afb8f9c72422e66150"
     },
     {
       "path": "src/design-exchange-code/compat.ts",
@@ -296,12 +296,44 @@
       "sha256": "5e38b8bf1d6aa6abf81b2b0a39e5d2842ff96501a60262883fe5a399e2dcbd83"
     },
     {
+      "path": "src/features/colors.ts",
+      "sha256": "d4eb5b8173ae8787ad062e9bf2eda819312f4d62ab7f21ca63583c77c1af0bfa"
+    },
+    {
+      "path": "src/features/editor.ts",
+      "sha256": "a5b849dff00b4e891d3815f1e962362d76e29d62d135b068122ec1df5765f835"
+    },
+    {
+      "path": "src/features/index.ts",
+      "sha256": "23959fd87e720d9ebbe9ee25a236b9e62e1aed203fda18b11ef4e9a4c618e9e6"
+    },
+    {
+      "path": "src/features/math.ts",
+      "sha256": "0744991a5cac70b24aa2b4b8beb57ff2436bac73d61cbd46b2a92361946ff750"
+    },
+    {
+      "path": "src/features/scopes.ts",
+      "sha256": "3a378fac6e89ab73e2cfc7e21fd127e3a548e29ec0d7573115b736d7247a9dcb"
+    },
+    {
+      "path": "src/features/temml-assets.ts",
+      "sha256": "d3179ee7803021613dd19ae13ad12ab86286760c7dbbb8397252ebb646c11ec2"
+    },
+    {
+      "path": "src/features/types.ts",
+      "sha256": "86bf4b43942c63085b6adaa2f48799446e623fdea629dcda4d5d73f0cf690a23"
+    },
+    {
+      "path": "src/features/validator.ts",
+      "sha256": "474478ae8ace635de49c8ee8399f061c971b426ce5ba65002010a70b16da2844"
+    },
+    {
       "path": "src/font-resources.ts",
       "sha256": "09e1802028ae19298926ea089d7b384bb1ec4a7356bb78ca55993b94bd687ca3"
     },
     {
       "path": "src/generator/code-emitter.ts",
-      "sha256": "4dba1e11f9b51fbf0354d3380a62a34dfa1e239fe64d0881c906b497eeb66f79"
+      "sha256": "21093c5024a0cff2afd9c9dcd55a201ef4f4899535980e6c02bd4d00391e9088"
     },
     {
       "path": "src/generator/code-merge.ts",
@@ -565,6 +597,28 @@
       "src/generator/legal.ts": {
         "previousQualifiedSha256": "e71b5c1b0a98089b0d4f5ff31dac7d3280a0e47a3cd3b9b5f5d150852048db5b",
         "qualifiedSha256": "631c3cebf70db68c931edeca84a6eaedb30f2740fd2ace8b55cfb10a98855f32"
+      }
+    }
+  },
+  "featuresSourceAmendment": {
+    "phase": "TFOS-STEP6-LOOM-FEATURES",
+    "scope": "the optional code-track features field (math typesetting and the CodeMirror editor theme, src/features/) threads through code validation, compilation and code package generation, and code exchange packets accept the math/ and editor/ members; themes without features generate byte-identical packages; chained after the historical pin or odysseusSourceAmendment. The catalog generator's matching change is qualified by the sources list, as CATALOG_SOURCE_PINS is retained history only",
+    "sources": {
+      "src/code/compiler.ts": {
+        "previousQualifiedSha256": "c469a9f37493195be9211be159c66d7776be90e80c3aca0505679541f482f82f",
+        "qualifiedSha256": "04471e9ce44563ce133213c1c4c3020abcb8e954101b24cbf649e37f1e14839c"
+      },
+      "src/code/validator.ts": {
+        "previousQualifiedSha256": "f6b53ea3b13bfccf8a172828c9af46105bbc5bd64e64af840d09767b6923c82c",
+        "qualifiedSha256": "6a8a1d013f29f0267947fb8163aab778ed8c43c0e84e906d87d02efeb1b71c42"
+      },
+      "src/design-exchange-code/canonical.ts": {
+        "previousQualifiedSha256": "19360aca7659e34fbcf9481d26632a9e47a293c90ea57790d9473d446bffa9c5",
+        "qualifiedSha256": "1e1818f0cc274ab34d69d697b78e69b3c71aefe0d7b7c9afb8f9c72422e66150"
+      },
+      "src/generator/code-emitter.ts": {
+        "previousQualifiedSha256": "4dba1e11f9b51fbf0354d3380a62a34dfa1e239fe64d0881c906b497eeb66f79",
+        "qualifiedSha256": "21093c5024a0cff2afd9c9dcd55a201ef4f4899535980e6c02bd4d00391e9088"
       }
     }
   }

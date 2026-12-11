@@ -14,6 +14,7 @@ import {
 } from "../code/index.js";
 import { MERGE_HELPER_STRING } from "./code-merge.js";
 import type { ThemeSpecificationV2 } from "../v2/types.js";
+import { featureCssFiles, featureFiles, featurePackageJson, featurePluginParts, featureReadme, themeFeaturesOf } from "../features/index.js";
 
 export type GeneratePackageCodeOptions = GeneratePackageV2Options;
 export type { GeneratePackageV2Options };
@@ -41,8 +42,9 @@ export function generateThemePackageCode(options: GeneratePackageV2Options) {
   const spec: ThemeSpecificationCode = compilation.specification;
 
   // 2. Sentinel for package foundation
+  const { features: _features, ...coreFields } = spec;
   const sentinelSpec: ThemeSpecificationV2 = {
-    ...spec,
+    ...coreFields,
     codePresentation: "consumer-default",
   };
 
@@ -58,7 +60,12 @@ export function generateThemePackageCode(options: GeneratePackageV2Options) {
   for (const [name, content] of compilation.styles) {
     files.set(name, content);
   }
-  const cssPaths = [...compilation.styles.keys()].map(
+  // 4b. Optional features (math, code editor); none means the package is unchanged
+  const features = themeFeaturesOf(spec);
+  for (const [name, content] of featureFiles(spec, options.accent, base.metadata.name)) files.set(name, content);
+  files.set("package.json", featurePackageJson(files.get("package.json") as string, features));
+  const plugin = featurePluginParts(features, "./math/integration.js");
+  const cssPaths = [...compilation.styles.keys(), ...featureCssFiles(features)].map(
     (path) => `${base.metadata.name}/${path}`
   );
 
@@ -72,16 +79,16 @@ export function generateThemePackageCode(options: GeneratePackageV2Options) {
   // 6. Replace index.js and index.d.ts with exact shared merge helper
   files.set(
     "index.js",
-    `${MERGE_HELPER_STRING}
+    `${plugin.importLine}${MERGE_HELPER_STRING}
 export default function themePlugin() {
   return { name: ${JSON.stringify(base.metadata.name)}, hooks: {
-    "config:setup"({ config, updateConfig }) {
+    "config:setup"({ config, updateConfig${plugin.hookParam} }) {
       const defaults = ${JSON.stringify(cssPaths)};
       const customCss = [...defaults, ...(Array.isArray(config?.customCss) ? config.customCss : []).filter(path => !defaults.includes(path))];
       const components = { ${template ? `PageTitle: ${JSON.stringify(`${base.metadata.name}/components/PageTitleFrame.astro`)},` : ""} ...(config?.components ?? {}) };
       const ecDefaults = ${JSON.stringify(ecDefaults)};
       const expressiveCode = mergeCodeConfig(ecDefaults, config?.expressiveCode);
-      updateConfig({ customCss, components, expressiveCode });
+      updateConfig({ customCss, components, expressiveCode });${plugin.statement ? `\n      ${plugin.statement}` : ""}
     }
   } };
 }
@@ -90,7 +97,7 @@ export default function themePlugin() {
 
   files.set(
     "index.d.ts",
-    "export default function themePlugin(): { name: string; hooks: { 'config:setup'(context: { config?: { customCss?: string[]; components?: Record<string, string>; expressiveCode?: unknown }; updateConfig(config: unknown): void }): void } };\n"
+    `export default function themePlugin(): { name: string; hooks: { 'config:setup'(context: { config?: { customCss?: string[]; components?: Record<string, string>; expressiveCode?: unknown }; updateConfig(config: unknown): void${plugin.statement ? "; addIntegration(integration: unknown): void" : ""} }): void } };\n`
   );
 
   // 7. Replace theme.json and theme.descriptor.json
@@ -104,7 +111,7 @@ export default function themePlugin() {
   // 8. Replace README.md
   files.set(
     "README.md",
-    `# ${base.metadata.name}\n\nPrivate generated theme-v2 code candidate. Install the locally packed tarball with scripts disabled.\n\nThe fixed stylesheet family loads before consumer customCss. The adapter declares Starlight before Loom layers. Unlayered consumer rules such as \`:root { --sl-color-hairline: #e11d48; }\`, \`.sl-markdown-content a:focus-visible\`, and \`::selection\` override the corresponding theme defaults under ordinary CSS cascade rules. Consumer PageTitle overrides win. Expressive Code defaults are merged under consumer precedence.\n\nSystem fonts do not promise pixel-identical rendering across operating systems. Package-local resources are digest-bound; no runtime network font requests are generated.\n`
+    `# ${base.metadata.name}\n\nPrivate generated theme-v2 code candidate. Install the locally packed tarball with scripts disabled.\n\nThe fixed stylesheet family loads before consumer customCss. The adapter declares Starlight before Loom layers. Unlayered consumer rules such as \`:root { --sl-color-hairline: #e11d48; }\`, \`.sl-markdown-content a:focus-visible\`, and \`::selection\` override the corresponding theme defaults under ordinary CSS cascade rules. Consumer PageTitle overrides win. Expressive Code defaults are merged under consumer precedence.\n${featureReadme(features, base.metadata.name)}\nSystem fonts do not promise pixel-identical rendering across operating systems. Package-local resources are digest-bound; no runtime network font requests are generated.\n`
   );
 
   // 9. Rebuild complete provenance sorted compareUtf8
