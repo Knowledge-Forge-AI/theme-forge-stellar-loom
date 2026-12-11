@@ -157,7 +157,7 @@
     },
     {
       "path": "src/design-exchange-catalog/executable-members.ts",
-      "sha256": "626f3c175a7c12045f4a50b15b67576c4f0496027e5345bee827b1fa66236c98"
+      "sha256": "008dcb99000d903d24806ef1fbda8bcbb46f2755b84e769335d63a1fd7ffe400"
     },
     {
       "path": "src/design-exchange-catalog/executable.ts",
@@ -301,7 +301,7 @@
     },
     {
       "path": "src/features/editor.ts",
-      "sha256": "ce178503be79c43d6e89b4517589ac3d60550ccf705c2c163351529eced0e334"
+      "sha256": "fe612b74d0e5e56377ab4051fc908eea53a279a6ecf7ad6544c348cf80b4df8a"
     },
     {
       "path": "src/features/index.ts",
@@ -309,15 +309,11 @@
     },
     {
       "path": "src/features/math.ts",
-      "sha256": "0503781eb19574604e7504d6a289e43977eeb1d6fbed40f991b79a8d83f25661"
+      "sha256": "a56916e0b5ef1bdb76a261ebd422e6a0ecbea345440c20174b02d74e89afc9d0"
     },
     {
       "path": "src/features/scopes.ts",
       "sha256": "3a378fac6e89ab73e2cfc7e21fd127e3a548e29ec0d7573115b736d7247a9dcb"
-    },
-    {
-      "path": "src/features/temml-assets.ts",
-      "sha256": "d3179ee7803021613dd19ae13ad12ab86286760c7dbbb8397252ebb646c11ec2"
     },
     {
       "path": "src/features/types.ts",
@@ -464,6 +460,10 @@
       "sha256": "dba41f43aa7529cf972c568d815d884b0e7b0aad2ca1d9a3d858f693ec007514"
     },
     {
+      "path": "src/vendor/odysseus/editor-module.ts",
+      "sha256": "ac944da17e0531993678709c7d6c643f6722e33126cbf1bcaa4dfcdaa3a34c2e"
+    },
+    {
       "path": "src/vendor/odysseus/editor-theme.ts",
       "sha256": "d13efcea880bc79d23bc0fa8d1cef074029f0be0de937c687ba175ae8c670c53"
     },
@@ -473,7 +473,7 @@
     },
     {
       "path": "src/vendor/odysseus/index.ts",
-      "sha256": "cb794499fe33a106e522910d295846ff159a090c4e9112ca2db2a695e21f235f"
+      "sha256": "76dd5ae9155c7f2d7f2b7bd3212e981449f7b4fee2cd2466f968f285a1d51956"
     },
     {
       "path": "src/vendor/odysseus/input-safety.ts",
@@ -482,6 +482,10 @@
     {
       "path": "src/vendor/odysseus/legal.ts",
       "sha256": "1b3de5e64ee0e13975f3f258571828ec11294f8398ead859aa46772e24f29bc7"
+    },
+    {
+      "path": "src/vendor/odysseus/math-render.ts",
+      "sha256": "24c3fbede7b7be0677158c4414e36ee3fc74b750eda160c908f778b67a8ce4a8"
     },
     {
       "path": "src/vendor/odysseus/math-theme.ts",
@@ -518,6 +522,10 @@
     {
       "path": "src/vendor/odysseus/syntax-palette.ts",
       "sha256": "e2a7e8768276d3cab8e6e0d5759302b49ae9ae5ae0f2d55585c3d833a7434e46"
+    },
+    {
+      "path": "src/vendor/odysseus/temml-assets.ts",
+      "sha256": "d3179ee7803021613dd19ae13ad12ab86286760c7dbbb8397252ebb646c11ec2"
     },
     {
       "path": "tools/build-catalog-evidence.mjs",

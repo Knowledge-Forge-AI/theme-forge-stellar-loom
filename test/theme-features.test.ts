@@ -16,7 +16,7 @@ import {
   TEMML_VERSION,
   TEMML_WOFF2_BASE64,
   TEMML_WOFF2_SHA256,
-} from "../src/features/temml-assets.js";
+} from "../src/vendor/odysseus/temml-assets.js";
 import { mathIntegrationSource } from "../src/features/math.js";
 
 const example = (name: string) => JSON.parse(readFileSync(new URL(`../examples/${name}`, import.meta.url), "utf8"));

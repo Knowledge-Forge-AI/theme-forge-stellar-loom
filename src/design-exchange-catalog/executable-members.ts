@@ -78,7 +78,6 @@ export const REQUIRED_EXECUTABLE_MEMBERS = [
   "dist/features/index.js",
   "dist/features/math.js",
   "dist/features/scopes.js",
-  "dist/features/temml-assets.js",
   "dist/features/types.js",
   "dist/features/validator.js",
   "dist/font-resources.js",
@@ -115,11 +114,13 @@ export const REQUIRED_EXECUTABLE_MEMBERS = [
   "dist/vendor/odysseus/color-mix.js",
   "dist/vendor/odysseus/color.js",
   "dist/vendor/odysseus/css-custom-properties.js",
+  "dist/vendor/odysseus/editor-module.js",
   "dist/vendor/odysseus/editor-theme.js",
   "dist/vendor/odysseus/font-stack.js",
   "dist/vendor/odysseus/index.js",
   "dist/vendor/odysseus/input-safety.js",
   "dist/vendor/odysseus/legal.js",
+  "dist/vendor/odysseus/math-render.js",
   "dist/vendor/odysseus/math-theme.js",
   "dist/vendor/odysseus/member-path.js",
   "dist/vendor/odysseus/paired-v2/canonical.js",
@@ -128,5 +129,6 @@ export const REQUIRED_EXECUTABLE_MEMBERS = [
   "dist/vendor/odysseus/paired-v2/normalize.js",
   "dist/vendor/odysseus/paired-v2/types.js",
   "dist/vendor/odysseus/paired-v2/validator.js",
-  "dist/vendor/odysseus/syntax-palette.js"
+  "dist/vendor/odysseus/syntax-palette.js",
+  "dist/vendor/odysseus/temml-assets.js"
 ] as const;
