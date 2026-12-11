@@ -10,3 +10,6 @@ export * from "./color-mix.js";
 export * from "./css-custom-properties.js";
 export * from "./editor-theme.js";
 export * from "./math-theme.js";
+export * from "./editor-module.js";
+export * from "./math-render.js";
+export * from "./temml-assets.js";

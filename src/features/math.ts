@@ -17,7 +17,7 @@ import {
   TEMML_LOCAL_CSS,
   TEMML_VERSION,
   TEMML_WOFF2_BASE64,
-} from "./temml-assets.js";
+} from "../vendor/odysseus/temml-assets.js";
 
 export const MATH_DIRECTORY = "math";
 export const MATH_CSS_FILES = ["math/temml-local.css", "math/theme.css"] as const;
