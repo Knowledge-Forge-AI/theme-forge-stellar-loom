@@ -232,6 +232,24 @@ describe("theme features: the generated math integration", () => {
     expect(() => run(plugin, "inlineMath", "\\frac{1")).toThrow(/loom-features-fixture\/math: invalid TeX inline math in \/site\/src\/content\/docs\/broken\.md: "\\\\frac\{1"/);
   });
 
+  it("fails the build from its build hooks even when Astro swallows the render error", async () => {
+    // A separate copy of the module, so its recorded failures stay out of the other tests.
+    const fresh = join(dir, "integration-fresh.mjs");
+    writeFileSync(fresh, mathIntegrationSource("loom-features-fixture"));
+    const integration = (await import(pathToFileURL(fresh).href)).default();
+    const options: any = { features: {}, mdastPlugins: [] };
+    await integration.hooks["astro:config:setup"]({ config: { markdown: { processor: { name: "satteri", options } } } });
+    for (const hook of ["astro:build:setup", "astro:build:generated", "astro:build:done"]) expect(() => integration.hooks[hook]({})).not.toThrow();
+    const plugin = options.mdastPlugins[0]({ fileURL: pathToFileURL("/site/src/content/docs/broken.md") });
+    expect(run(plugin, "math", "x^2").type).toBe("html");
+    // Astro before 7.5 catches this, logs it and keeps building.
+    expect(() => run(plugin, "inlineMath", "\\frac{1")).toThrow();
+    expect(() => run(plugin, "math", "\\sqrt{")).toThrow();
+    for (const hook of ["astro:build:setup", "astro:build:generated", "astro:build:done"]) {
+      expect(() => integration.hooks[hook]({})).toThrow(/loom-features-fixture\/math: 2 invalid TeX expressions; the build stops:\n.*broken\.md: "\\\\frac\{1"/);
+    }
+  });
+
   it("asks for remark-math with the unified() processor when it is missing", async () => {
     const options: any = { remarkPlugins: [] };
     await expect((await load())().hooks["astro:config:setup"]({ config: { markdown: { processor: { name: "unified", options } } } })).rejects.toThrow(/needs remark-math/);

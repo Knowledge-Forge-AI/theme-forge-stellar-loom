@@ -9,6 +9,11 @@
  * Expressive Code sees it; with `unified()` it adds `remark-math` (an
  * optional peer dependency) and the same replacement. Invalid TeX fails the
  * build, naming the file and the expression.
+ *
+ * Throwing from the Markdown plugin is not enough on its own: before Astro
+ * 7.5, the content layer's glob loader logs a render error and keeps going,
+ * publishing the page with an empty body. So the integration also records
+ * every failure and fails the build from its build hooks if any were recorded.
  */
 import { deriveMathTheme, mathThemeCss } from "../vendor/odysseus/math-theme.js";
 import type { ResolvedRoles } from "./colors.js";
@@ -51,13 +56,25 @@ import temml from "temml";
 
 const NAME = ${name};
 
+// Every invalid expression seen while rendering. Some Astro versions catch the
+// error thrown below and carry on, so the build hooks check this list too.
+const failures = new Set();
+
 function render(value, displayMode, where) {
   try {
     return temml.renderToString(value, { displayMode, annotate: true, throwOnError: true });
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
-    throw new Error(\`\${NAME}: invalid TeX \${displayMode ? "display" : "inline"} math in \${where}: \${JSON.stringify(value)}\\n\${reason}\`);
+    const message = \`\${NAME}: invalid TeX \${displayMode ? "display" : "inline"} math in \${where}: \${JSON.stringify(value)}\\n\${reason}\`;
+    failures.add(message);
+    throw new Error(message);
   }
+}
+
+function failOnRecordedErrors() {
+  if (failures.size === 0) return;
+  const count = failures.size;
+  throw new Error(\`\${NAME}: \${count} invalid TeX expression\${count === 1 ? "" : "s"}; the build stops:\\n\${[...failures].join("\\n")}\`);
 }
 
 function satteriMath(context) {
@@ -109,6 +126,11 @@ export default function tfslMath() {
           throw new Error(\`\${NAME}: unsupported Markdown processor \${JSON.stringify(processor?.name)}; use satteri() or unified()\`);
         }
       },
+      // Content is rendered before these run, so the first one that sees a
+      // recorded failure stops the build. The dev server is left running.
+      "astro:build:setup": failOnRecordedErrors,
+      "astro:build:generated": failOnRecordedErrors,
+      "astro:build:done": failOnRecordedErrors,
     },
   };
 }
