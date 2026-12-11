@@ -309,7 +309,7 @@
     },
     {
       "path": "src/features/math.ts",
-      "sha256": "a56916e0b5ef1bdb76a261ebd422e6a0ecbea345440c20174b02d74e89afc9d0"
+      "sha256": "7ab5ba213484b8e52735bff06ad0ea37aff4dc03c4b92b63bdeb419cffe07399"
     },
     {
       "path": "src/features/scopes.ts",
