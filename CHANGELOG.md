@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Add optional math and code editor features to code-track and catalog
+  themes: `"features": { "math": true, "editor": true }`. Math renders TeX
+  with Temml through an Astro integration the theme plugin registers, and
+  invalid TeX fails the build; the editor ships a CodeMirror 6 theme whose
+  colors match the theme's code blocks. Themes without `features` generate
+  exactly what they did before.
+- Vendor Theme Forge Odysseus `e438013` and use its shared Temml assets and
+  generated editor module instead of Loom's own copies; generated packages
+  are unchanged.
+
 ## 0.6.0
 
 - Generated packages' `COMMERCIAL-LICENSE.md` names Theme Forge Stellar Loom

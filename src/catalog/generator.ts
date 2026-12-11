@@ -1,3 +1,4 @@
+import { addFeatureExports, featureCssFiles, featurePluginParts, featureReadme, themeFeaturesOf } from "../features/index.js";
 import { createHash } from "node:crypto";
 import { compareUtf8 } from "../design-exchange-v2/canonical.js";
 import { COMPILER_VERSION } from "../v2/types.js";
@@ -264,11 +265,14 @@ export function generateThemePackageCatalog(
     files.set("styles/book.css", bookCss);
   }
 
+  const features = themeFeaturesOf(lowered);
   const cssPaths = [
     ...compilation.styles.keys(),
     ...(options.readingLayout ? ["styles/reading.css"] : []),
     ...(isBookChrome ? ["styles/book.css"] : []),
+    ...featureCssFiles(features),
   ].map((path) => `${metadata.name}/${path}`);
+  const plugin = featurePluginParts(features, `${metadata.name}/math/integration.js`);
 
   const isTs = options.language === "typescript";
   const hasHeroRoutes = spec.catalog.hero.routes.length > 0;
@@ -318,12 +322,12 @@ export function generateThemePackageCatalog(
     files.set(
       "src/index.ts",
       `import type { HookParameters, StarlightPlugin, StarlightUserConfig } from "@astrojs/starlight/types";
-${isCode ? TS_MERGE_HELPER_STRING : ""}
+${plugin.importLine}${isCode ? TS_MERGE_HELPER_STRING : ""}
 export default function themePlugin(): StarlightPlugin {
   return {
     name: ${JSON.stringify(metadata.name)},
     hooks: {
-      "config:setup"({ config, updateConfig${hasHeroRoutes ? ", addRouteMiddleware" : ""} }: HookParameters<"config:setup">) {
+      "config:setup"({ config, updateConfig${hasHeroRoutes ? ", addRouteMiddleware" : ""}${plugin.hookParam} }: HookParameters<"config:setup">) {
         const defaults: string[] = ${JSON.stringify(cssPaths)};
         const customCss = [
           ...defaults,
@@ -345,8 +349,8 @@ export default function themePlugin(): StarlightPlugin {
           isCode
             ? `const ecDefaults = ${JSON.stringify(ecDefaults)};
         const expressiveCode = mergeCodeConfig(ecDefaults, config?.expressiveCode) as StarlightUserConfig["expressiveCode"];
-        updateConfig({ customCss, components, expressiveCode });`
-            : `updateConfig({ customCss, components });`
+        updateConfig({ customCss, components, expressiveCode });${plugin.statement ? `\n        ${plugin.statement}` : ""}`
+            : `updateConfig({ customCss, components });${plugin.statement ? `\n        ${plugin.statement}` : ""}`
         }
       }
     }
@@ -381,12 +385,12 @@ export default function themePlugin(): StarlightPlugin {
   } else {
     files.set(
       "index.js",
-      `${isCode ? MERGE_HELPER_STRING : ""}
+      `${plugin.importLine}${isCode ? MERGE_HELPER_STRING : ""}
 export default function themePlugin() {
   return {
     name: ${JSON.stringify(metadata.name)},
     hooks: {
-      "config:setup"({ config, updateConfig${hasHeroRoutes ? ", addRouteMiddleware" : ""} }) {
+      "config:setup"({ config, updateConfig${hasHeroRoutes ? ", addRouteMiddleware" : ""}${plugin.hookParam} }) {
         const defaults = ${JSON.stringify(cssPaths)};
         const customCss = [
           ...defaults,
@@ -408,8 +412,8 @@ export default function themePlugin() {
           isCode
             ? `const ecDefaults = ${JSON.stringify(ecDefaults)};
         const expressiveCode = mergeCodeConfig(ecDefaults, config?.expressiveCode);
-        updateConfig({ customCss, components, expressiveCode });`
-            : `updateConfig({ customCss, components });`
+        updateConfig({ customCss, components, expressiveCode });${plugin.statement ? `\n        ${plugin.statement}` : ""}`
+            : `updateConfig({ customCss, components });${plugin.statement ? `\n        ${plugin.statement}` : ""}`
         }
       }
     }
@@ -430,7 +434,7 @@ export default function themePlugin() {
         expressiveCode?: unknown;
       };
       updateConfig(config: unknown): void;
-      addRouteMiddleware?(options: { entrypoint: string; order?: 'default' | 'pre' | 'post' }): void;
+      addRouteMiddleware?(options: { entrypoint: string; order?: 'default' | 'pre' | 'post' }): void;${plugin.statement ? "\n      addIntegration(integration: unknown): void;" : ""}
     }): void;
   };
 };
@@ -478,6 +482,7 @@ export default function themePlugin() {
   } else {
     delete pkgJson.scripts; // Ensure no scripts for JS mode
   }
+  addFeatureExports(pkgJson, features);
   files.set("package.json", JSON.stringify(pkgJson, null, 2) + "\n");
 
   // 7. Update theme.json & descriptor
@@ -503,7 +508,7 @@ ${options.readingLayout ? "\nReading layout preset is active. Centered reading c
   bookChromeConfig && (!bookChromeConfig.chapterNavigation || !bookChromeConfig.chapterProgress || !bookChromeConfig.keyboardShortcuts)
     ? ` (${JSON.stringify(bookChromeConfig)})`
     : ""
-}. Sequential chapter navigation, keyboard shortcuts, and deep document reading chrome are declared in @layer tfsl.overrides; matching consumer customCss rules override theme defaults under ordinary cascade rules.\n` : ""}${options.syntaxPalette?.tabs ? "\nCode tabs presentation is active (\`styles/tabs.css\`). Tab border and active indicator variables integrate with Starlight tab components under consumer cascade precedence.\n" : ""}
+}. Sequential chapter navigation, keyboard shortcuts, and deep document reading chrome are declared in @layer tfsl.overrides; matching consumer customCss rules override theme defaults under ordinary cascade rules.\n` : ""}${options.syntaxPalette?.tabs ? "\nCode tabs presentation is active (\`styles/tabs.css\`). Tab border and active indicator variables integrate with Starlight tab components under consumer cascade precedence.\n" : ""}${featureReadme(features, metadata.name)}
 System fonts do not promise pixel-identical rendering across operating systems.
 Package-local resources and font licenses are digest-bound; no runtime network requests are generated.
 `

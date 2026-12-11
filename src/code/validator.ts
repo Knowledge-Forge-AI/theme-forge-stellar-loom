@@ -5,6 +5,7 @@ import {
   assertNoDangerousPatterns,
   validateThemeV2,
 } from "../v2/validator.js";
+import { validateThemeFeatures } from "../features/validator.js";
 import type {
   CodeCopy,
   CodeFontStyle,
@@ -383,18 +384,23 @@ export function validateThemeCode(input: unknown): ThemeSpecificationCode {
     "root.codePresentation"
   );
 
-  // 3. Delegate core validation using safe copy replacing codePresentation with "consumer-default" sentinel
+  // 3. Validate the optional closed features object, which the core schema doesn't know
+  const { features: rawFeatures, ...rest } = root;
+  const features = "features" in root ? validateThemeFeatures(rawFeatures, "root.features") : undefined;
+
+  // 4. Delegate core validation using safe copy replacing codePresentation with "consumer-default" sentinel
   const coreCopy: Record<string, unknown> = {
-    ...root,
+    ...rest,
     codePresentation: "consumer-default",
   };
 
   const validatedCore = validateThemeV2(coreCopy);
 
-  // 4. Return valid ThemeSpecificationCode with validated codePresentation
+  // 5. Return valid ThemeSpecificationCode with validated codePresentation and features
   return {
     ...validatedCore,
     codePresentation: validatedCodePresentation,
+    ...(features !== undefined ? { features } : {}),
   };
 }
 

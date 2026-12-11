@@ -37,7 +37,7 @@
     },
     {
       "path": "src/catalog/generator.ts",
-      "sha256": "bdc32eb18bcdd548aa952da437d0f87d078f0f823f4348921cdca8e70c4afffa"
+      "sha256": "10bd338e3485cf34b53fdd409dd8b5ebd8ef9616d021d00e76043d022fc869ad"
     },
     {
       "path": "src/catalog/index.ts",
@@ -113,7 +113,7 @@
     },
     {
       "path": "src/code/compiler.ts",
-      "sha256": "c469a9f37493195be9211be159c66d7776be90e80c3aca0505679541f482f82f"
+      "sha256": "04471e9ce44563ce133213c1c4c3020abcb8e954101b24cbf649e37f1e14839c"
     },
     {
       "path": "src/code/config.ts",
@@ -133,11 +133,11 @@
     },
     {
       "path": "src/code/types.ts",
-      "sha256": "8ae2c6863f7330f35095d87e6d18994952cf7e033bc7d80b9aa99b61617bbb96"
+      "sha256": "68e49a7bb2306c59327dc039565b7cc08cbc7fd2003b4561153fa5f3123d7911"
     },
     {
       "path": "src/code/validator.ts",
-      "sha256": "f6b53ea3b13bfccf8a172828c9af46105bbc5bd64e64af840d09767b6923c82c"
+      "sha256": "6a8a1d013f29f0267947fb8163aab778ed8c43c0e84e906d87d02efeb1b71c42"
     },
     {
       "path": "src/compiler/canonical.ts",
@@ -157,7 +157,7 @@
     },
     {
       "path": "src/design-exchange-catalog/executable-members.ts",
-      "sha256": "afe354f48a859708cfaf261bf4505918c95993b2433245c90db531dfc3f1effd"
+      "sha256": "008dcb99000d903d24806ef1fbda8bcbb46f2755b84e769335d63a1fd7ffe400"
     },
     {
       "path": "src/design-exchange-catalog/executable.ts",
@@ -169,7 +169,7 @@
     },
     {
       "path": "src/design-exchange-code/canonical.ts",
-      "sha256": "19360aca7659e34fbcf9481d26632a9e47a293c90ea57790d9473d446bffa9c5"
+      "sha256": "1e1818f0cc274ab34d69d697b78e69b3c71aefe0d7b7c9afb8f9c72422e66150"
     },
     {
       "path": "src/design-exchange-code/compat.ts",
@@ -296,12 +296,40 @@
       "sha256": "5e38b8bf1d6aa6abf81b2b0a39e5d2842ff96501a60262883fe5a399e2dcbd83"
     },
     {
+      "path": "src/features/colors.ts",
+      "sha256": "d4eb5b8173ae8787ad062e9bf2eda819312f4d62ab7f21ca63583c77c1af0bfa"
+    },
+    {
+      "path": "src/features/editor.ts",
+      "sha256": "fe612b74d0e5e56377ab4051fc908eea53a279a6ecf7ad6544c348cf80b4df8a"
+    },
+    {
+      "path": "src/features/index.ts",
+      "sha256": "23959fd87e720d9ebbe9ee25a236b9e62e1aed203fda18b11ef4e9a4c618e9e6"
+    },
+    {
+      "path": "src/features/math.ts",
+      "sha256": "a56916e0b5ef1bdb76a261ebd422e6a0ecbea345440c20174b02d74e89afc9d0"
+    },
+    {
+      "path": "src/features/scopes.ts",
+      "sha256": "3a378fac6e89ab73e2cfc7e21fd127e3a548e29ec0d7573115b736d7247a9dcb"
+    },
+    {
+      "path": "src/features/types.ts",
+      "sha256": "86bf4b43942c63085b6adaa2f48799446e623fdea629dcda4d5d73f0cf690a23"
+    },
+    {
+      "path": "src/features/validator.ts",
+      "sha256": "474478ae8ace635de49c8ee8399f061c971b426ce5ba65002010a70b16da2844"
+    },
+    {
       "path": "src/font-resources.ts",
       "sha256": "09e1802028ae19298926ea089d7b384bb1ec4a7356bb78ca55993b94bd687ca3"
     },
     {
       "path": "src/generator/code-emitter.ts",
-      "sha256": "4dba1e11f9b51fbf0354d3380a62a34dfa1e239fe64d0881c906b497eeb66f79"
+      "sha256": "21093c5024a0cff2afd9c9dcd55a201ef4f4899535980e6c02bd4d00391e9088"
     },
     {
       "path": "src/generator/code-merge.ts",
@@ -420,8 +448,24 @@
       "sha256": "134520d2f3dd3225e9b3c2f059397186f106b2ac4b4dc368b72f2595dde6b9f7"
     },
     {
+      "path": "src/vendor/odysseus/color-mix.ts",
+      "sha256": "92d52ec1c57029683c5504d60e369f4edbacca0efb61864b3821df8d309dada8"
+    },
+    {
       "path": "src/vendor/odysseus/color.ts",
       "sha256": "3dcb151131769ea533644e0faba410338c8f89441daadb2fccf814d9391eb77f"
+    },
+    {
+      "path": "src/vendor/odysseus/css-custom-properties.ts",
+      "sha256": "dba41f43aa7529cf972c568d815d884b0e7b0aad2ca1d9a3d858f693ec007514"
+    },
+    {
+      "path": "src/vendor/odysseus/editor-module.ts",
+      "sha256": "ac944da17e0531993678709c7d6c643f6722e33126cbf1bcaa4dfcdaa3a34c2e"
+    },
+    {
+      "path": "src/vendor/odysseus/editor-theme.ts",
+      "sha256": "d13efcea880bc79d23bc0fa8d1cef074029f0be0de937c687ba175ae8c670c53"
     },
     {
       "path": "src/vendor/odysseus/font-stack.ts",
@@ -429,7 +473,7 @@
     },
     {
       "path": "src/vendor/odysseus/index.ts",
-      "sha256": "adfbaf1e16d0d50f0b0d48e0afad738d586aacc18930474042609ecc9cacbfbb"
+      "sha256": "76dd5ae9155c7f2d7f2b7bd3212e981449f7b4fee2cd2466f968f285a1d51956"
     },
     {
       "path": "src/vendor/odysseus/input-safety.ts",
@@ -438,6 +482,14 @@
     {
       "path": "src/vendor/odysseus/legal.ts",
       "sha256": "1b3de5e64ee0e13975f3f258571828ec11294f8398ead859aa46772e24f29bc7"
+    },
+    {
+      "path": "src/vendor/odysseus/math-render.ts",
+      "sha256": "24c3fbede7b7be0677158c4414e36ee3fc74b750eda160c908f778b67a8ce4a8"
+    },
+    {
+      "path": "src/vendor/odysseus/math-theme.ts",
+      "sha256": "b963f804f8177c257d6705b34d0fabc6289cbe18bd86930eb4ee5565b2ef86a8"
     },
     {
       "path": "src/vendor/odysseus/member-path.ts",
@@ -470,6 +522,10 @@
     {
       "path": "src/vendor/odysseus/syntax-palette.ts",
       "sha256": "e2a7e8768276d3cab8e6e0d5759302b49ae9ae5ae0f2d55585c3d833a7434e46"
+    },
+    {
+      "path": "src/vendor/odysseus/temml-assets.ts",
+      "sha256": "d3179ee7803021613dd19ae13ad12ab86286760c7dbbb8397252ebb646c11ec2"
     },
     {
       "path": "tools/build-catalog-evidence.mjs",
@@ -549,6 +605,28 @@
       "src/generator/legal.ts": {
         "previousQualifiedSha256": "e71b5c1b0a98089b0d4f5ff31dac7d3280a0e47a3cd3b9b5f5d150852048db5b",
         "qualifiedSha256": "631c3cebf70db68c931edeca84a6eaedb30f2740fd2ace8b55cfb10a98855f32"
+      }
+    }
+  },
+  "featuresSourceAmendment": {
+    "phase": "TFOS-STEP6-LOOM-FEATURES",
+    "scope": "the optional code-track features field (math typesetting and the CodeMirror editor theme, src/features/) threads through code validation, compilation and code package generation, and code exchange packets accept the math/ and editor/ members; themes without features generate byte-identical packages; chained after the historical pin or odysseusSourceAmendment. The catalog generator's matching change is qualified by the sources list, as CATALOG_SOURCE_PINS is retained history only",
+    "sources": {
+      "src/code/compiler.ts": {
+        "previousQualifiedSha256": "c469a9f37493195be9211be159c66d7776be90e80c3aca0505679541f482f82f",
+        "qualifiedSha256": "04471e9ce44563ce133213c1c4c3020abcb8e954101b24cbf649e37f1e14839c"
+      },
+      "src/code/validator.ts": {
+        "previousQualifiedSha256": "f6b53ea3b13bfccf8a172828c9af46105bbc5bd64e64af840d09767b6923c82c",
+        "qualifiedSha256": "6a8a1d013f29f0267947fb8163aab778ed8c43c0e84e906d87d02efeb1b71c42"
+      },
+      "src/design-exchange-code/canonical.ts": {
+        "previousQualifiedSha256": "19360aca7659e34fbcf9481d26632a9e47a293c90ea57790d9473d446bffa9c5",
+        "qualifiedSha256": "1e1818f0cc274ab34d69d697b78e69b3c71aefe0d7b7c9afb8f9c72422e66150"
+      },
+      "src/generator/code-emitter.ts": {
+        "previousQualifiedSha256": "4dba1e11f9b51fbf0354d3380a62a34dfa1e239fe64d0881c906b497eeb66f79",
+        "qualifiedSha256": "21093c5024a0cff2afd9c9dcd55a201ef4f4899535980e6c02bd4d00391e9088"
       }
     }
   }

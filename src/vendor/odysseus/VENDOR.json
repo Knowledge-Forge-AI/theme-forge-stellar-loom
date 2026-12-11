@@ -3,16 +3,22 @@
   "package": "@knowledge-forge-ai/theme-forge-odysseus",
   "version": "0.1.0",
   "repository": "https://github.com/Knowledge-Forge-AI/theme-forge-odysseus",
-  "commit": "1af96cb01983fc33dec3d1176d22e631e973fac8",
+  "commit": "e438013d17edc0704d66460c7ed497b27b8a76b1",
   "files": {
     "agpl-text.ts": "b83b9b69fc7ba86039653326aa5a5b473306b1a5b4a0dda694fde059519865d0",
     "application-colors.ts": "9b1d3437da44574f9c95c07c19a5f7fe2fb149f1f8c39230b3c5e6303d61c36d",
     "canonical.ts": "134520d2f3dd3225e9b3c2f059397186f106b2ac4b4dc368b72f2595dde6b9f7",
+    "color-mix.ts": "92d52ec1c57029683c5504d60e369f4edbacca0efb61864b3821df8d309dada8",
     "color.ts": "3dcb151131769ea533644e0faba410338c8f89441daadb2fccf814d9391eb77f",
+    "css-custom-properties.ts": "dba41f43aa7529cf972c568d815d884b0e7b0aad2ca1d9a3d858f693ec007514",
+    "editor-module.ts": "ac944da17e0531993678709c7d6c643f6722e33126cbf1bcaa4dfcdaa3a34c2e",
+    "editor-theme.ts": "d13efcea880bc79d23bc0fa8d1cef074029f0be0de937c687ba175ae8c670c53",
     "font-stack.ts": "0c2065091358d5a35cfa2f83ff2be725cb5faf62cbb8ddc461c186bceaa2a06f",
-    "index.ts": "adfbaf1e16d0d50f0b0d48e0afad738d586aacc18930474042609ecc9cacbfbb",
+    "index.ts": "76dd5ae9155c7f2d7f2b7bd3212e981449f7b4fee2cd2466f968f285a1d51956",
     "input-safety.ts": "cb0ef6b3cbf538a060e5683de9e8bce5fcaa63ad48cef43b6c3d07670e89c4a6",
     "legal.ts": "1b3de5e64ee0e13975f3f258571828ec11294f8398ead859aa46772e24f29bc7",
+    "math-render.ts": "24c3fbede7b7be0677158c4414e36ee3fc74b750eda160c908f778b67a8ce4a8",
+    "math-theme.ts": "b963f804f8177c257d6705b34d0fabc6289cbe18bd86930eb4ee5565b2ef86a8",
     "member-path.ts": "15fdb956ae37782dc6385a35a75087fcbd41f3854ae2ffd6e54008345d8acd9b",
     "paired-v2/canonical.ts": "0f8be627d149e83a9817648752d2b60fdfa1b0e4a4904f367dba07b93c218146",
     "paired-v2/errors.ts": "a0fdc6fc26fa9486aef056f22e0e0e9c173f3e90d80dd8a0a3e7e0ec2d5e2470",
@@ -20,6 +26,7 @@
     "paired-v2/normalize.ts": "89fdcefe62d62d607cdb3a89436422099d10fa461a9bcd6245f9668b38c26265",
     "paired-v2/types.ts": "a4390b8a16c940cb528b9480f50d84b852322a25e65338d04aab81f190d9ddac",
     "paired-v2/validator.ts": "d8a7c3c80ab89cea3a0dcfcd816d48950ea32c3fcbf2a4c71d9573ec86206b52",
-    "syntax-palette.ts": "e2a7e8768276d3cab8e6e0d5759302b49ae9ae5ae0f2d55585c3d833a7434e46"
+    "syntax-palette.ts": "e2a7e8768276d3cab8e6e0d5759302b49ae9ae5ae0f2d55585c3d833a7434e46",
+    "temml-assets.ts": "d3179ee7803021613dd19ae13ad12ab86286760c7dbbb8397252ebb646c11ec2"
   }
 }

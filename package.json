@@ -59,9 +59,11 @@
     "test:smoke-code": "node tools/smoke-code.mjs"
   },
   "devDependencies": {
+    "@lezer/highlight": "1.2.5",
     "@playwright/test": "1.62.1",
     "@types/node": "22.20.1",
     "playwright": "1.62.1",
+    "temml": "0.14.1",
     "typescript": "7.0.2",
     "vitest": "4.1.12"
   }
