@@ -21,6 +21,12 @@ const ODYSSEUS_AMENDMENT_KEYS = [
   "src/generator/v2-writer.ts",
   "src/v2/canonical.ts",
 ] as const;
+const FEATURES_AMENDMENT_KEYS = [
+  "src/code/compiler.ts",
+  "src/code/validator.ts",
+  "src/design-exchange-code/canonical.ts",
+  "src/generator/code-emitter.ts",
+] as const;
 const HEX64_RE = /^[a-f0-9]{64}$/;
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -117,16 +123,42 @@ export function resolveQualifiedSourceDigest(qualification: unknown, path: strin
     expect(row.qualifiedSha256).toMatch(HEX64_RE);
     expect(row.qualifiedSha256).not.toBe(row.previousQualifiedSha256);
   }
+  // The features amendment applies after the historical pin or the Odysseus
+  // amendment, only to the three code-track files, and never to a file any
+  // earlier amendment covers.
+  expect(isPlainObject(q.featuresSourceAmendment)).toBe(true);
+  const featuresAmendmentObj = q.featuresSourceAmendment as Record<string, unknown>;
+  expect(isPlainObject(featuresAmendmentObj.sources)).toBe(true);
+  const featuresSources = featuresAmendmentObj.sources as Record<
+    string,
+    { previousQualifiedSha256: string; qualifiedSha256: string }
+  >;
+  expect(Object.keys(featuresSources).sort()).toEqual([...FEATURES_AMENDMENT_KEYS]);
+  for (const key of Object.keys(featuresSources)) {
+    const stripped = key.startsWith("src/") ? key.slice(4) : key;
+    expect(Object.hasOwn(amendments, key) || Object.hasOwn(amendments, stripped)).toBe(false);
+    expect(Object.hasOwn(contactSources, key)).toBe(false);
+    expect(Object.hasOwn(legalProfileSources, key)).toBe(false);
+  }
+  for (const [, row] of Object.entries(featuresSources)) {
+    expect(isPlainObject(row)).toBe(true);
+    expect(Object.keys(row).sort()).toEqual(["previousQualifiedSha256", "qualifiedSha256"]);
+    expect(row.previousQualifiedSha256).toMatch(HEX64_RE);
+    expect(row.qualifiedSha256).toMatch(HEX64_RE);
+    expect(row.qualifiedSha256).not.toBe(row.previousQualifiedSha256);
+  }
   const finish = (relativePath: string, prior: string): string => {
     const current = sources.find((row) => row.path === `src/${relativePath}`)?.sha256;
-    const row = odysseusSources[`src/${relativePath}`];
-    if (row) {
-      expect(row.previousQualifiedSha256, relativePath).toBe(prior);
-      expect(current, relativePath).toBe(row.qualifiedSha256);
-      return row.qualifiedSha256;
+    let qualified = prior;
+    for (const rows of [odysseusSources, featuresSources]) {
+      const row = rows[`src/${relativePath}`];
+      if (row) {
+        expect(row.previousQualifiedSha256, relativePath).toBe(qualified);
+        qualified = row.qualifiedSha256;
+      }
     }
-    expect(current, relativePath).toBe(prior);
-    return prior;
+    expect(current, relativePath).toBe(qualified);
+    return qualified;
   };
 
   if (path === CONTACT_AMENDMENT_RELATIVE_PATH) {

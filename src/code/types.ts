@@ -1,3 +1,4 @@
+import type { ThemeFeatures } from "../features/types.js";
 import type {
   ThemeSpecificationV2,
   SchemaVersionV2,
@@ -59,6 +60,8 @@ export interface CodePresentationConfig {
 
 export interface ThemeSpecificationCode extends Omit<ThemeSpecificationV2, "codePresentation"> {
   codePresentation: CodePresentationConfig;
+  /** Optional math and code editor features; absent means none. */
+  features?: ThemeFeatures | undefined;
 }
 
 export interface ThemeDescriptorCode {

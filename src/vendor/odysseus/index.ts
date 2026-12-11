@@ -6,3 +6,7 @@ export * from "./syntax-palette.js";
 export * from "./font-stack.js";
 export * from "./input-safety.js";
 export type { ColorTokens } from "./application-colors.js";
+export * from "./color-mix.js";
+export * from "./css-custom-properties.js";
+export * from "./editor-theme.js";
+export * from "./math-theme.js";
