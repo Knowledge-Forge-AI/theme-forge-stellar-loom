@@ -24,6 +24,7 @@ import {
 import {
   isValidExplicitLength,
   isValidHexColor,
+  toUnitlessPx,
   deepFreeze,
 } from "./normalize.js";
 import {
@@ -32,6 +33,17 @@ import {
 
 const SEMVER_REGEX = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const PROFILE_NAME_REGEX = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const REDUCED_TRANSPARENCY_CHOICES = ["preserve", "reduce"] as const;
+
+function isValidMaterialAlpha(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1;
+}
+
+function isValidMaterialBlur(value: unknown): value is string {
+  if (!isValidExplicitLength(value)) return false;
+  const pixels = toUnitlessPx(value);
+  return pixels !== null && pixels >= 0 && pixels <= 64;
+}
 
 const TOP_LEVEL_KEYS = new Set([
   "schemaVersion",
@@ -43,6 +55,7 @@ const TOP_LEVEL_KEYS = new Set([
   "radius",
   "spacing",
   "elevation",
+  "material",
   "focus",
   "code",
   "reading",
@@ -401,7 +414,67 @@ export function validatePairedProfileV2(input: unknown): ValidationResultV2 {
     }
   }
 
-  // 10. Group 6: Focus
+  // 10. Group 6: Material & Transparency
+  if (raw.material !== undefined) {
+    if (!raw.material || typeof raw.material !== "object" || Array.isArray(raw.material)) {
+      bad("Field 'material' must be an object containing optional light/dark entries");
+    } else {
+      for (const k of Object.keys(raw.material)) {
+        if (k !== "light" && k !== "dark") bad(`Unknown material mode '${k}' in material`);
+      }
+
+      const cleanMaterial: Record<string, any> = {};
+      for (const mode of ["light", "dark"] as const) {
+        const modeObj = raw.material[mode];
+        if (modeObj === undefined) continue;
+        if (!modeObj || typeof modeObj !== "object" || Array.isArray(modeObj)) {
+          bad(`Field 'material.${mode}' must be an object`);
+          continue;
+        }
+
+        for (const k of Object.keys(modeObj)) {
+          if (!["panelAlpha", "borderAlpha", "blur", "saturation", "reducedTransparency"].includes(k)) {
+            bad(`Unknown material field 'material.${mode}.${k}'`);
+          }
+        }
+
+        const cleanMode: Record<string, any> = {};
+        for (const field of ["panelAlpha", "borderAlpha"] as const) {
+          if (modeObj[field] === undefined) continue;
+          if (!isValidMaterialAlpha(modeObj[field])) {
+            bad(`Field 'material.${mode}.${field}' must be a finite number between 0 and 1`);
+          } else {
+            cleanMode[field] = modeObj[field];
+          }
+        }
+        if (modeObj.blur !== undefined) {
+          if (!isValidMaterialBlur(modeObj.blur)) {
+            bad(`Field 'material.${mode}.blur' must be a non-negative explicit px length no greater than 64px`);
+          } else {
+            cleanMode.blur = modeObj.blur;
+          }
+        }
+        if (modeObj.saturation !== undefined) {
+          if (typeof modeObj.saturation !== "number" || !Number.isFinite(modeObj.saturation) || modeObj.saturation < 0 || modeObj.saturation > 2) {
+            bad(`Field 'material.${mode}.saturation' must be a finite number between 0 and 2`);
+          } else {
+            cleanMode.saturation = modeObj.saturation;
+          }
+        }
+        if (modeObj.reducedTransparency !== undefined) {
+          if (!REDUCED_TRANSPARENCY_CHOICES.includes(modeObj.reducedTransparency)) {
+            bad(`Field 'material.${mode}.reducedTransparency' must be 'preserve' or 'reduce'`);
+          } else {
+            cleanMode.reducedTransparency = modeObj.reducedTransparency;
+          }
+        }
+        cleanMaterial[mode] = cleanMode;
+      }
+      clean.material = cleanMaterial;
+    }
+  }
+
+  // 11. Group 7: Focus
   if (raw.focus !== undefined) {
     if (!raw.focus || typeof raw.focus !== "object" || Array.isArray(raw.focus)) {
       bad("Field 'focus' must be an object");
@@ -442,7 +515,7 @@ export function validatePairedProfileV2(input: unknown): ValidationResultV2 {
     }
   }
 
-  // 11. Group 7: Code Semantic Syntax & Presentation
+  // 12. Group 8: Code Semantic Syntax & Presentation
   if (raw.code !== undefined) {
     if (!raw.code || typeof raw.code !== "object" || Array.isArray(raw.code)) {
       bad("Field 'code' must be an object");
@@ -503,7 +576,7 @@ export function validatePairedProfileV2(input: unknown): ValidationResultV2 {
     }
   }
 
-  // 12. Group 8: Reading Measure
+  // 13. Group 9: Reading Measure
   if (raw.reading !== undefined) {
     if (!raw.reading || typeof raw.reading !== "object" || Array.isArray(raw.reading)) {
       bad("Field 'reading' must be an object");
@@ -523,7 +596,7 @@ export function validatePairedProfileV2(input: unknown): ValidationResultV2 {
     }
   }
 
-  // 13. Group 9: Navigation & Chrome
+  // 14. Group 10: Navigation & Chrome
   if (raw.navigation !== undefined) {
     if (!raw.navigation || typeof raw.navigation !== "object" || Array.isArray(raw.navigation)) {
       bad("Field 'navigation' must be an object");
@@ -552,7 +625,7 @@ export function validatePairedProfileV2(input: unknown): ValidationResultV2 {
     }
   }
 
-  // 14. Target Overrides (Closed & Versioned)
+  // 15. Target Overrides (Closed & Versioned)
   if (raw.targetOverrides !== undefined) {
     if (!raw.targetOverrides || typeof raw.targetOverrides !== "object" || Array.isArray(raw.targetOverrides)) {
       bad("Field 'targetOverrides' must be an object");
