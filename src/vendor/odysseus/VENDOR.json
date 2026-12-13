@@ -3,7 +3,7 @@
   "package": "@knowledge-forge-ai/theme-forge-odysseus",
   "version": "0.1.0",
   "repository": "https://github.com/Knowledge-Forge-AI/theme-forge-odysseus",
-  "commit": "e438013d17edc0704d66460c7ed497b27b8a76b1",
+  "commit": "3f59cac57e87e5c872429d28afdf9a8599fbe2c2",
   "files": {
     "agpl-text.ts": "b83b9b69fc7ba86039653326aa5a5b473306b1a5b4a0dda694fde059519865d0",
     "application-colors.ts": "9b1d3437da44574f9c95c07c19a5f7fe2fb149f1f8c39230b3c5e6303d61c36d",
@@ -24,8 +24,8 @@
     "paired-v2/errors.ts": "a0fdc6fc26fa9486aef056f22e0e0e9c173f3e90d80dd8a0a3e7e0ec2d5e2470",
     "paired-v2/index.ts": "13612b2ec49ac7f028537cfb7644ece97320feca5a1ccdb747ba54b22dc7c4b3",
     "paired-v2/normalize.ts": "89fdcefe62d62d607cdb3a89436422099d10fa461a9bcd6245f9668b38c26265",
-    "paired-v2/types.ts": "a4390b8a16c940cb528b9480f50d84b852322a25e65338d04aab81f190d9ddac",
-    "paired-v2/validator.ts": "d8a7c3c80ab89cea3a0dcfcd816d48950ea32c3fcbf2a4c71d9573ec86206b52",
+    "paired-v2/types.ts": "d087d9ee2c8034a731c88aa135a3288056a35c567448f2e2f86a68a2f60e8e8b",
+    "paired-v2/validator.ts": "91092cee9dab1efc5af11aabd680d672d589aa377acc1137506d9ead261d1448",
     "syntax-palette.ts": "e2a7e8768276d3cab8e6e0d5759302b49ae9ae5ae0f2d55585c3d833a7434e46",
     "temml-assets.ts": "d3179ee7803021613dd19ae13ad12ab86286760c7dbbb8397252ebb646c11ec2"
   }
