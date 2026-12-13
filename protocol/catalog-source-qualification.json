@@ -513,11 +513,11 @@
     },
     {
       "path": "src/vendor/odysseus/paired-v2/types.ts",
-      "sha256": "a4390b8a16c940cb528b9480f50d84b852322a25e65338d04aab81f190d9ddac"
+      "sha256": "d087d9ee2c8034a731c88aa135a3288056a35c567448f2e2f86a68a2f60e8e8b"
     },
     {
       "path": "src/vendor/odysseus/paired-v2/validator.ts",
-      "sha256": "d8a7c3c80ab89cea3a0dcfcd816d48950ea32c3fcbf2a4c71d9573ec86206b52"
+      "sha256": "91092cee9dab1efc5af11aabd680d672d589aa377acc1137506d9ead261d1448"
     },
     {
       "path": "src/vendor/odysseus/syntax-palette.ts",

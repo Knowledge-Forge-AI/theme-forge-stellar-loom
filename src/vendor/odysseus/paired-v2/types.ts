@@ -7,16 +7,17 @@
  * in Solar Sail. Sail's `ProfileSyntaxModel` is replaced by the identical
  * shared `SyntaxPaletteModel`.
  *
- * Strict neutral nine-group v2 schema:
+ * Strict neutral ten-group v2 schema:
  * 1. color: light/dark (19 required neutral roles, 4 optional interaction roles)
  * 2. typography: body/heading/ui/code (family, size, lineHeight)
  * 3. radius: control/surface/overlay
  * 4. spacing: base, density ("compact" | "comfortable" | "spacious")
  * 5. elevation: emphasis ("flat" | "raised"), borderWidth, borderStyle ("solid" | "dashed" | "dotted")
- * 6. focus: color (light/dark), width, offset
- * 7. code: syntax (light/dark 11 categories), frame ("editor" | "terminal" | "plain"), copy ("standard" | "minimal")
- * 8. reading: measure
- * 9. navigation: prominence ("quiet" | "balanced" | "strong"), density ("compact" | "comfortable" | "spacious")
+ * 6. material: light/dark panelAlpha, borderAlpha, blur, saturation, reducedTransparency
+ * 7. focus: color (light/dark), width, offset
+ * 8. code: syntax (light/dark 11 categories), frame ("editor" | "terminal" | "plain"), copy ("standard" | "minimal")
+ * 9. reading: measure
+ * 10. navigation: prominence ("quiet" | "balanced" | "strong"), density ("compact" | "comfortable" | "spacious")
  *
  * targetOverrides: version: "v2", solarSail, loom, syntax.
  * No family-specific universal fields (no background, card, chart1, fontSans, etc. at root).
@@ -114,7 +115,26 @@ export interface ElevationV2 {
 }
 
 // ============================================================================
-// Group 6: Focus
+// Group 6: Material & Transparency
+// ============================================================================
+
+export type ReducedTransparencyV2 = "preserve" | "reduce";
+
+export interface MaterialModeV2 {
+  panelAlpha?: number | undefined;
+  borderAlpha?: number | undefined;
+  blur?: string | undefined;
+  saturation?: number | undefined;
+  reducedTransparency?: ReducedTransparencyV2 | undefined;
+}
+
+export interface MaterialV2 {
+  light?: MaterialModeV2 | undefined;
+  dark?: MaterialModeV2 | undefined;
+}
+
+// ============================================================================
+// Group 7: Focus
 // ============================================================================
 
 export interface FocusV2 {
@@ -127,7 +147,7 @@ export interface FocusV2 {
 }
 
 // ============================================================================
-// Group 7: Code Semantic Syntax & Presentation
+// Group 8: Code Semantic Syntax & Presentation
 // ============================================================================
 
 export type SyntaxCategoryName =
@@ -155,7 +175,7 @@ export interface CodeV2 {
 }
 
 // ============================================================================
-// Group 8: Reading Measure
+// Group 9: Reading Measure
 // ============================================================================
 
 export interface ReadingV2 {
@@ -163,7 +183,7 @@ export interface ReadingV2 {
 }
 
 // ============================================================================
-// Group 9: Navigation & Chrome
+// Group 10: Navigation & Chrome
 // ============================================================================
 
 export interface NavigationV2 {
@@ -218,11 +238,12 @@ export interface PairedProfileV2 {
   // Group 1 (required):
   color: ColorSurfacesInteractionsV2;
 
-  // Groups 2-9 (optional):
+  // Groups 2-10 (optional):
   typography?: TypographyV2 | undefined;
   radius?: RadiusV2 | undefined;
   spacing?: SpacingV2 | undefined;
   elevation?: ElevationV2 | undefined;
+  material?: MaterialV2 | undefined;
   focus?: FocusV2 | undefined;
   code?: CodeV2 | undefined;
   reading?: ReadingV2 | undefined;

@@ -11,6 +11,11 @@
 - Vendor Theme Forge Odysseus `e438013` and use its shared Temml assets and
   generated editor module instead of Loom's own copies; generated packages
   are unchanged.
+- Re-vendor Theme Forge Odysseus at `3f59cac`, matching Solar Sail, which adds
+  the optional `material` group to the vendored `tf-paired-profile-v2` types
+  and validator. Loom doesn't read paired profiles or export the vendored
+  paired-v2 code, so generated packages are unchanged; exchange candidate
+  digests change because they bind the shipped executable bytes.
 
 ## 0.6.0
 
