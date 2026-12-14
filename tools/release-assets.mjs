@@ -118,7 +118,7 @@ function main(argv) {
   const notice = readFileSync("NOTICE");
   if (!tarMember(tgz, "package/NOTICE").equals(notice)) throw new Error("CI tarball NOTICE differs from the tagged NOTICE");
 
-  const source = execFileSync("git", ["-c", "tar.umask=0022", "archive", "--format=tar.gz", `--prefix=${product}-${pkg.version}/`, tag]);
+  const source = execFileSync("git", ["-c", "tar.umask=0022", "archive", "--format=tar.gz", `--prefix=${product}-${pkg.version}/`, tag], { maxBuffer: 1 << 30 });
   const files = {
     [tarballName(product, pkg.version)]: tgz,
     [sourceName(product, pkg.version)]: source,
