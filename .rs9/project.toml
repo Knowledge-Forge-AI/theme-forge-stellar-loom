@@ -1,0 +1,32 @@
+schema = "rs9.project.v1alpha1"
+
+[project]
+id = "theme-forge-stellar-loom"
+name = "Theme Forge Stellar Loom"
+repository = "Knowledge-Forge-AI/theme-forge-stellar-loom"
+family = "theme-forge"
+summary = "Deterministic theme compiler for Astro Starlight"
+
+[license]
+expression = "AGPL-3.0-or-later"
+source = "tagged-repository"
+files = ["LICENSE", "NOTICE", "COMMERCIAL-LICENSE.md"]
+
+[runtime]
+kind = "node"
+constraint = ">=22"
+
+[[commands]]
+name = "tfsl"
+interface = "cli"
+
+[[commands]]
+name = "tfsl-batch"
+interface = "cli"
+
+[[checks]]
+id = "version"
+argv = ["tfsl", "--version"]
+expect-exit = 0
+expect-stdout-contains = "{version}"
+requires-display = false
