@@ -84,12 +84,21 @@ differ from registry bytes and must not overwrite those references.
 
 ## Release layout and authentication
 
-`release-layout.json` defines the next release's source archive/reference, single
-npm payload, checksums, maintained Syft/SPDX/CycloneDX and provenance receipts.
-The existing public CI generates package and supply-chain evidence. Preserve
-those artifacts when assembling a release and bind them to the exact source,
-packed bytes and platform/channel matrix. The layout authorizes no publication.
-Version assignment and release signing/provenance remain separately authorized.
+`release-layout.json` lists the release's files. RS9 authenticates the release
+through `.rs9/` (GitHub Release plus npm, evidence profile
+`npm-package-archive.v1alpha1`). Assemble it from a clean checkout of the tag and
+the public CI evidence of the `staging` -> `main` promotion that produced it:
+
+```bash
+gh run download <promotion run> -n root-package-artifacts -n supply-chain-artifacts -D <ci dir>
+node tools/release-assets.mjs --ci <ci dir> --out <empty dir>
+```
+
+The tool refuses evidence whose exact-head receipts name a different tree from
+the tag, or files that differ from their CI artifact manifests. It releases the
+CI-packed tarball, so the SBOMs describe the published bytes, and writes the
+source archive, `PROVENANCE.json`, `NOTICE` and `SHA256SUMS`. Version assignment
+and publication remain separately authorized.
 
 A computed checksum establishes consistency only. Authentication additionally
 requires an approved immutable release/tag and trusted provenance identity. Reject

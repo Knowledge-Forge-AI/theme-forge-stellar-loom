@@ -1,0 +1,20 @@
+schema = "rs9.releases.v1alpha1"
+
+[release]
+tag = "v{version}"
+prerelease = "reject"
+
+[evidence]
+profile = "npm-package-archive.v1alpha1"
+checksums = "SHA256SUMS"
+assets = [
+  { role = "provenance", name = "PROVENANCE.json" },
+  { role = "notice", name = "NOTICE" },
+]
+
+[[assets]]
+id = "package"
+name = "knowledge-forge-ai-theme-forge-stellar-loom-{version}.tgz"
+format = "npm-tarball"
+platforms = ["any"]
+commands = { tfsl = "package/bin/tfsl.js", tfsl-batch = "package/bin/tfsl-batch.js" }

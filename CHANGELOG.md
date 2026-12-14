@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.6.0 — 2026-12-14
+
 - Add optional math and code editor features to code-track and catalog
   themes: `"features": { "math": true, "editor": true }`. Math renders TeX
   with Temml through an Astro integration the theme plugin registers, and
@@ -16,9 +18,12 @@
   and validator. Loom doesn't read paired profiles or export the vendored
   paired-v2 code, so generated packages are unchanged; exchange candidate
   digests change because they bind the shipped executable bytes.
-
-## 0.6.0
-
+- Add the RS9 release configuration (`.rs9/`: GitHub Release plus npm, with
+  the `npm-package-archive.v1alpha1` evidence profile) and
+  `tools/release-assets.mjs`, which assembles the release from a clean tag
+  checkout and the promotion's CI evidence: the CI-packed npm tarball, the
+  source archive, SBOMs and receipts, `PROVENANCE.json`, `NOTICE` and
+  `SHA256SUMS`.
 - Generated packages' `COMMERCIAL-LICENSE.md` names Theme Forge Stellar Loom
   instead of Theme Forge Stellar Burst, matching the repository's own
   commercial license. `generator/legal.ts` now builds its texts from the
